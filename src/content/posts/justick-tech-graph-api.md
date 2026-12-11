@@ -4,6 +4,7 @@ published: 2026-12-11
 description: "일간, 주간, 월간 그래프마다 실제값과 예측값을 몇 개씩, 어떤 모양으로 줄지 프론트와 먼저 정하고, Spring 백엔드를 그 명세에 맞춰 나눈 과정을 정리했습니다."
 category: 핵심 기술
 project: justick
+showInBlog: true
 tags: ["Spring Boot", "JPA", "API 설계"]
 image: /images/projects/justick/04_class.png
 draft: false

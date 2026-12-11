@@ -13,8 +13,10 @@ import { getCategoryUrl, getPostUrl } from "@utils/url-utils";
 export const PROJECT_ONLY_CATEGORIES = ["핵심 기술", "트러블슈팅"];
 
 export function isProjectOnlyPost(post: {
-	data: { category?: string | null };
+	data: { category?: string | null; showInBlog?: boolean };
 }): boolean {
+	// showInBlog: true인 글은 카테고리와 상관없이 블로그 목록에도 보인다(사용자 요청으로 추가).
+	if (post.data.showInBlog) return false;
 	const category = post.data.category?.trim();
 	return !!category && PROJECT_ONLY_CATEGORIES.includes(category);
 }

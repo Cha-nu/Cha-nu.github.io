@@ -4,6 +4,7 @@ published: 2026-12-11
 description: "매일 오전 8시에 농넷 시세를 수집하고, 전처리와 적재를 거쳐 LSTM+EWC 모델을 지속학습한 뒤 28일치 예측을 올리는 파이프라인을 정리했습니다."
 category: 핵심 기술
 project: justick
+showInBlog: true
 tags: ["Python", "Selenium", "LSTM", "systemd", "배포 자동화"]
 image: /images/projects/justick/01_system_architecture.png
 draft: false

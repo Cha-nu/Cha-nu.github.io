@@ -34,6 +34,9 @@ const postsCollection = defineCollection({
 		/* 관련 프로젝트 id (src/content/projects 파일 이름). 개발일지는 필수로 단다. */
 		project: z.string().optional(),
 
+		/* 핵심 기술·트러블슈팅 글을 홈 목록에도 보이게 한다(사용자 요청으로 추가). 기본은 프로젝트 페이지에서만 보임 */
+		showInBlog: z.boolean().optional().default(false),
+
 		/* Posts alias */
 		alias: z.string().optional(),
 

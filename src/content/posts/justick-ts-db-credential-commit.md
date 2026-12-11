@@ -4,6 +4,7 @@ published: 2026-12-06
 description: "공개 저장소의 application.yml에 DB 계정이 평문으로 남아 있었습니다. 이력을 지우는 대신 값을 환경변수로 분리하고, 유출된 값은 교체하는 쪽으로 정리했습니다."
 category: 트러블슈팅
 project: justick
+showInBlog: true
 tags: ["Spring Boot", "보안", "Git"]
 image: /images/justick-ts-db-credential-commit/01_before.png
 draft: false
