@@ -1,5 +1,5 @@
 ---
-title: "Drunken Goddess Reflux 분석"
+title: "Drunken Goddess Reflux 주관적 분석"
 published: 2026-12-10
 updated: 2026-12-11
 description: "AI 슬롭과 카피 게임이 늘어나는 인디 시장에서, 공개 2주 만에 위시리스트 20만을 모은 Drunken Goddess Reflux를 기획자의 눈으로 뜯어봤습니다. 한 판의 흐름, 성장 구조, 후반이 루즈해지는 지점, 연출과 UI, 주목받은 이유를 정리합니다."
