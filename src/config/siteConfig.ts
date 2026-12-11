@@ -162,9 +162,9 @@ export const siteConfig: SiteConfig = {
 			switchable: true,
 
 			subtitle: [
-				"Unreal Engine 5 · C++ 게임 클라이언트 개발",
-				"무엇을 요구받았고, 어떻게 풀었는지 기록합니다",
-				"GAS · 멀티플레이 · 게임 물리",
+				"기획과 구현 사이를 오가는 게임 개발자",
+				"재미를 설계하고, 직접 만들어 확인합니다",
+				"Unreal Engine 5 · C++ · GAS · 멀티플레이",
 			],
 			typewriter: {
 				enable: true, // 启用副标题打字机效果
