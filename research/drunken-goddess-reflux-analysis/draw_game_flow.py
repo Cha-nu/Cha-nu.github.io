@@ -63,18 +63,41 @@ def path(ax, pts, label=None, at=None, ha="center"):
 
 
 def draw(out):
-    fig, ax = plt.subplots(figsize=(13, 8.4), dpi=150)
+    fig, ax = plt.subplots(figsize=(14, 10.4), dpi=150)
     fig.patch.set_facecolor(BG)
     ax.set_facecolor(BG)
-    ax.set_xlim(0, 13.6)
-    ax.set_ylim(0.2, 8.6)
+    ax.set_xlim(0, 14.8)
+    ax.set_ylim(0.2, 10.9)
     ax.axis("off")
-    ax.set_title("팜과 한 라운드씩 겨루고, 4라운드를 넘기면 엔딩, 초가 다 떨어지면 게임 오버입니다 (단순화한 흐름도)",
+    ax.set_title("라운드마다 1승, 3승마다 레벨이 오르고, 여신의 조각을 얻어야 레벨 4로 갑니다 (단순화한 흐름도)",
                  fontsize=14, fontweight="bold", color=TEXT, loc="left", pad=10)
+
+    # 위쪽 띠: 레벨 진행
+    ty, lw_ = 9.85, 2.0
+    ax.add_patch(FancyBboxPatch((0.15, 8.2), 14.5, 2.75, boxstyle="round,pad=0,rounding_size=0.15",
+                                fc="#e8e8e8", ec="none"))
+    ax.text(0.35, 10.7, "레벨 진행", ha="left", va="center", fontsize=11, fontweight="bold", color=SUB)
+    L1, L2, L3, Q, L4, END = 1.3, 3.75, 6.2, 8.75, 11.3, 13.55
+    box(ax, L1, ty, "레벨 1", "3라운드 (3승)", w=lw_)
+    box(ax, L2, ty, "레벨 2", "3라운드 (3승)", w=lw_)
+    box(ax, L3, ty, "레벨 3", "3라운드 (3승)", w=lw_)
+    diamond(ax, Q, ty, "여신의 조각\n얻었나?", w=2.2, h=1.1)
+    box(ax, L4, ty, "레벨 4", "3라운드 (3승)", w=lw_)
+    box(ax, END, ty, "엔딩", "조건에 따라 갈림", hot=True, w=lw_)
+    for x1, x2 in ((L1, L2), (L2, L3)):
+        path(ax, [(x1 + lw_ / 2, ty), (x2 - lw_ / 2, ty)])
+    path(ax, [(L3 + lw_ / 2, ty), (Q - 1.1, ty)])
+    path(ax, [(Q + 1.1, ty), (L4 - lw_ / 2, ty)], "예", at=((Q + 1.1 + L4 - lw_ / 2) / 2, ty + 0.22))
+    path(ax, [(L4 + lw_ / 2, ty), (END - lw_ / 2, ty)])
+    ry = 8.85
+    path(ax, [(Q, ty - 0.55), (Q, ry), (L3, ry), (L3, ty - H / 2)],
+         "아니오: 레벨 3 계속", at=((Q + L3) / 2, ry))
+    ax.text(9.6, 8.75, "여신의 조각 얻는 법\n오버킬 \u2192 퓨키 방 \u2192 퓨키 키스 획득\n\u2192 퓨키 키스로 오버킬 \u2192 '지옥을 닫는다' 선택",
+            ha="left", va="center", fontsize=9.5, color=SUB, linespacing=1.4)
 
     my = 4.5  # 가운데 줄
     A, B, C, D, E = 1.3, 3.9, 6.5, 9.1, 11.8
-    box(ax, A, my, "팜과 대결", "라운드 시작 (1\u20134라운드)")
+    box(ax, A, my, "팜과 대결", "라운드 시작")
     box(ax, B, my, "술 선택", "고른 술에 따라 카드 획득")
     box(ax, C, my, "카드 사용", "속임수 카드로 확률 조정")
     box(ax, D, my, "마시기", "남은 잔은 팜이 마심")
@@ -93,11 +116,11 @@ def draw(out):
     box(ax, E, uy, "승리", "팜이 먼저 토함")
     path(ax, [(E, my + 0.65), (E, uy - H / 2)])
     F = 8.4
-    diamond(ax, F, uy, "4라운드\n였나?")
-    path(ax, [(E - W / 2, uy), (F + 1.1, uy)])
-    box(ax, F, 7.9, "엔딩", "조건에 따라 특수 엔딩", hot=True)
-    path(ax, [(F, uy + 0.65), (F, 7.9 - H / 2)], "예", at=(F + 0.25, 7.05), ha="left")
-    path(ax, [(F - 1.1, uy), (A, uy), (A, my + H / 2)], "아니오: 다음 라운드", at=(4.6, uy))
+    diamond(ax, F, uy, "이번 레벨\n3승째인가?", w=2.5, h=1.3)
+    path(ax, [(E - W / 2, uy), (F + 1.25, uy)])
+    box(ax, F, 7.75, "레벨 클리어", "위 레벨 진행으로")
+    path(ax, [(F, uy + 0.65), (F, 7.75 - H / 2)], "예", at=(F + 0.25, 7.03), ha="left")
+    path(ax, [(F - 1.25, uy), (A, uy), (A, my + H / 2)], "아니오: 다음 라운드", at=(4.6, uy))
 
     # 아래쪽: 패배
     dy = 2.4
