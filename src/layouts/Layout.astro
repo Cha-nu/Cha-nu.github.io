@@ -121,11 +121,9 @@ if (siteConfig.generateOgImages && postSlug) {
 	ogImageUrl = coverImage.startsWith("http")
 		? coverImage
 		: new URL(coverImage, Astro.site).toString();
-} else if (banner) {
-	// For others, use the first banner as OG image
-	ogImageUrl = banner.startsWith("http")
-		? banner
-		: new URL(banner, Astro.site).toString();
+} else {
+	// 글별 이미지가 없으면 공유 카드에 블로그 이름이 보이도록 전용 그림을 씁니다.
+	ogImageUrl = new URL("/assets/banner/chanus.png", Astro.site).toString();
 }
 
 // const siteLang = siteConfig.lang.replace('_', '-')
