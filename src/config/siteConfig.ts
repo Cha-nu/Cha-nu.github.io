@@ -123,13 +123,13 @@ export const siteConfig: SiteConfig = {
 		// 支持单张图片或图片数组，当数组长度 > 1 时自动启用轮播
 		src: {
 			desktop: ["/assets/banner/desktop.png"], // 낮과 밤 배너는 같은 크기의 픽셀 격자를 씁니다.
-			mobile: ["/assets/banner/mobile.webp"], // 移动横幅图片
+			mobile: ["/assets/banner/desktop.png"], // 모바일 전용 그림은 구름이 왼쪽에 몰려 있어, 좌우 대칭인 데스크톱 그림의 가운데를 씁니다(사용자 요청).
 		}, // 使用本地横幅图片
 
 		// 다크 모드일 때 쓰는 배너(사용자 요청). 단일 이미지 모드에서만 쓴다.
 		darkSrc: {
 			desktop: "/assets/banner/desktop-dark.webp",
-			mobile: "/assets/banner/mobile-dark.webp",
+			mobile: "/assets/banner/desktop-dark.webp", // 낮 배너와 같은 이유로 데스크톱 그림을 씁니다.
 		},
 
 		position: "center", // 等同于 object-position，仅支持 'top', 'center', 'bottom'。默认为 'center'
