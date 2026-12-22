@@ -72,3 +72,20 @@ done
 
 - 병사 모델: 끈 쪽은 5회 모두 0.5초 시점에 9구 전부 경계 2cm, 플레이어 안 그려짐. 켠 쪽은 5회 모두 경계 129cm. 끈 쪽도 10초 시점에는 5회 모두 회복돼 있었다.
 - 손 간격: 예전 16.9 / 19.0 / 29.0 cm (ar1 / rail1 / lmg1, 손목 기준) → 지금 0.0 / 0.0 / 3.3 cm (쥔 자리 기준). 적은 18.3 → 0.0 cm.
+
+## 4. 바뀌었을 때만 다시 만들기 (비용 비교)
+
+`-morsenavlazy=0`은 예전처럼 격자를 1초, 흐름장을 0.25초마다 다시 만든다. 1(기본)은 지형이 바뀌었을 때와 플레이어가 다른 칸으로 갔을 때만 만든다. 로그의 `MORSE nav cost` 줄에 만든 횟수(`grid_n`, `flow_n`, 겹마다 1회로 센다), 쓴 시간의 합, 1초당 시간(`total_ms_per_s`), 끝났을 때 격자와 흐름장의 CRC(`blk_hash`, `flow_hash`)가 남는다.
+
+```bash
+for z in 0 1; do
+  # 서 있는 플레이어
+  $BASE -morsenav=2 -morsenavlazy=$z -morsenavname=lz_stand$z -morsenavat=1500,1500 -morsenavgrid=150 -morsenavpark -morsenavarr=40 -morsenavdur=50
+  # 걷는 플레이어: 반지름 120 단위의 원을 초속 110 단위로
+  $BASE -morsenav=2 -morsenavlazy=$z -morsenavname=lz_walk$z -morsenavat=1500,1500 -morsenavgrid=150 -morsenavpark -morsenavarr=40 -morsenavdur=50 -morsenavwalk=120,110
+  # 2초에 (1985,650) 둘레 160 단위 안의 지형물을 부순다
+  $BASE -morsenav=2 -morsenavlazy=$z -morsenavname=lz_break$z -morsenavat=1985,450 -morsenavsp=$SP -morsenavdur=12 -morsenavcam=1.7 -morsenavbreak=2,1985,650,160
+done
+```
+
+이번 실행의 로그 줄은 `data/lazy.log`.
