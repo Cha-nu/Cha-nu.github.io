@@ -66,3 +66,6 @@ research/**/*.npy
 research/**/*.json
 research/**/*.csv
 __pycache__/
+
+# 닉네임이 보이는 원본 화면
+research/nightreign-7h-review/shot_*.png
