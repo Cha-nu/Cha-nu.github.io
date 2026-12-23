@@ -143,9 +143,12 @@ def fig_before_after():
 
 
 def fig_tank_fix():
-    a = shot("nav_uAtkIn2f_1.png", 1280, CROP)
-    tag(a, "고친 뒤 · 29초 · 벽 너머 170 단위에 세운 전차", ACC)
-    a.save(os.path.join(OUT, "06_tank_fix.png")); print("06_tank_fix.png")
+    # 벽 너머 170 단위에 세운 전차. 고치기 전(uAtkIn2)과 고친 뒤(uAtkIn2f)
+    a = shot("nav_uAtkIn2_1.png", 900, CROP); b = shot("nav_uAtkIn2f_1.png", 900, CROP)
+    tag(a, "고치기 전 · 14초", "#5b626b"); tag(b, "고친 뒤 · 29초", ACC)
+    im = Image.new("RGB", (a.width * 2 + 12, a.height), "white")
+    im.paste(a, (0, 0)); im.paste(b, (a.width + 12, 0))
+    im.save(os.path.join(OUT, "06_tank_fix.png")); print("06_tank_fix.png")
 
 
 def fig_viz():
