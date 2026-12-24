@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta name="robots" content="noindex" />
+	<title>아이템 팝업에 원칙 적용하기</title>
+	<!-- 공통 스타일과 코드는 색 이론 글의 것을 함께 쓴다 -->
+	<link rel="stylesheet" href="../color-theory/common.css" />
+	<style>
+		.tools { justify-content: space-between; }
+		.stage { display: flex; justify-content: center; align-items: center; min-height: 390px; margin-top: 14px; padding: 16px 0; border-radius: 12px; background: #11131a; }
+		/* 원칙을 모두 끈 상태. 위계와 대비가 없어서 글자 크기와 색이 전부 같다. */
+		#popup { position: relative; width: 300px; max-width: 100%; padding: 5px; border-radius: 12px; background: #262a36; color: #8b91a0; font-size: 14px; line-height: 1.35; }
+		#popup > * { margin-top: 9px; }
+		#popup > :first-child { margin-top: 0; }
+		#popup b { font-weight: 400; }
+		.name { margin-left: 46px; }
+		.grade { margin-left: 8px; }
+		.stat { display: flex; align-items: center; gap: 10px; }
+		.s1 { margin-left: 30px; padding: 2px 8px; border: 1px solid #5b6172; border-radius: 14px; }
+		.s2 { margin-left: 4px; font-size: 17px; }
+		.s3 { margin-left: 64px; text-decoration: underline; font-family: ui-monospace, Consolas, monospace; }
+		.desc { margin-left: 26px; }
+		.buttons { display: flex; gap: 4px; margin-left: 18px; }
+		.buttons span { padding: 6px 12px; border: 1px solid #5b6172; border-radius: 8px; text-align: center; }
+
+		.align :is(.name, .grade, .stat, .desc, .buttons) { margin-left: 0; }
+		.align .stat b { margin-left: auto; }
+		.align .buttons span { flex: 1; }
+		#popup.near > :is(.grade, .s2, .s3) { margin-top: 8px; }
+		#popup.near > :is(.s1, .desc, .buttons) { margin-top: 24px; }
+		.repeat .stat { padding: 0; border: 0; font: inherit; text-decoration: none; }
+		#popup.space { padding: 24px; line-height: 1.5; }
+		.rank .name { font-size: 22px; font-weight: 700; }
+		.rank :is(.stat, .buttons) { font-size: 15px; }
+		#popup.rank .stat b { font-weight: 700; }
+		.rank :is(.grade, .desc) { font-size: 12px; }
+		#popup.contrast { color: #b9bfcc; }
+		.contrast :is(.name, .stat b) { color: #ffffff; }
+		.contrast .grade { color: #f2b04a; }
+		.contrast .main { background: #f2b04a; border-color: #f2b04a; color: #1b1404; font-weight: 600; }
+
+		#popup > .guide { position: absolute; top: 0; bottom: 0; width: 0; margin: 0; border-left: 1px dashed #6fb1ff; pointer-events: none; }
+	</style>
+</head>
+<body>
+	<div class="row" id="rules" role="group" aria-label="적용할 원칙">
+		<button type="button" data-rule="align" aria-pressed="false">정렬</button>
+		<button type="button" data-rule="near" aria-pressed="false">근접</button>
+		<button type="button" data-rule="repeat" aria-pressed="false">반복</button>
+		<button type="button" data-rule="space" aria-pressed="false">여백</button>
+		<button type="button" data-rule="rank" aria-pressed="false">위계</button>
+		<button type="button" data-rule="contrast" aria-pressed="false">대비</button>
+	</div>
+	<div class="row tools" style="margin-top: 8px">
+		<button type="button" id="guides" aria-pressed="false">시작선 보기</button>
+		<button type="button" id="all">모두 켜기</button>
+	</div>
+	<div class="stage">
+		<div id="popup">
+			<div class="name" data-start>폭풍의 장검</div>
+			<div class="grade" data-start>전설 등급 한손검</div>
+			<div class="stat s1" data-start><span>공격력</span><b>128</b></div>
+			<div class="stat s2" data-start><span>치명타 확률</span><b>12%</b></div>
+			<div class="stat s3" data-start><span>공격 속도</span><b>1.4</b></div>
+			<div class="desc" data-start>적중 시 번개가 주변 적에게 튕깁니다.</div>
+			<div class="buttons" data-start><span>분해</span><span>강화</span><span class="main">장착</span></div>
+		</div>
+	</div>
+	<p class="note" id="message" aria-live="polite" aria-atomic="true"></p>
+
+	<script src="../color-theory/common.js"></script>
+	<script>
+		const MESSAGES = {
+			align: "정렬: 모든 줄이 같은 선에서 시작합니다.",
+			near: "근접: 이름, 능력치, 설명, 버튼이 네 묶음으로 나뉩니다.",
+			repeat: "반복: 능력치 세 줄이 같은 스타일을 씁니다.",
+			space: "여백: 테두리와 내용 사이가 5px에서 24px로 넓어졌습니다.",
+			rank: "위계: 글자 크기가 22px, 15px, 12px 세 단계로 나뉩니다.",
+			contrast: "대비: 장착 버튼 하나만 강조색을 씁니다.",
+		};
+		const popup = document.getElementById("popup");
+		const guides = document.getElementById("guides");
+		const all = document.getElementById("all");
+		const message = document.getElementById("message");
+		const rules = [...document.querySelectorAll("[data-rule]")];
+		const isOn = (button) => button.getAttribute("aria-pressed") === "true";
+
+		function setRule(button, on) {
+			button.setAttribute("aria-pressed", String(on));
+			popup.classList.toggle(button.dataset.rule, on);
+		}
+
+		// 줄마다 왼쪽 시작 위치를 재서 서로 다른 값이 몇 개인지 센다.
+		function startLines() {
+			const left = popup.getBoundingClientRect().left;
+			return [...new Set([...popup.querySelectorAll("[data-start]")].map((row) =>
+				Math.round(row.getBoundingClientRect().left - left),
+			))];
+		}
+
+		function render(text) {
+			for (const line of popup.querySelectorAll(".guide")) line.remove();
+			const lines = startLines();
+			if (isOn(guides)) {
+				for (const x of lines) {
+					const line = document.createElement("i");
+					line.className = "guide";
+					line.style.left = `${x}px`;
+					popup.append(line);
+				}
+			}
+			const count = rules.filter(isOn).length;
+			all.textContent = count === rules.length ? "모두 끄기" : "모두 켜기";
+			message.textContent = `적용 ${count}/6, 시작선 ${lines.length}개. ${text}`;
+		}
+
+		for (const button of rules) {
+			button.addEventListener("click", () => {
+				setRule(button, !isOn(button));
+				render(isOn(button) ? MESSAGES[button.dataset.rule] : `${button.textContent} 원칙을 껐습니다.`);
+			});
+		}
+		all.addEventListener("click", () => {
+			const on = !rules.every(isOn);
+			for (const button of rules) setRule(button, on);
+			render(on ? "내용은 그대로이고 배치와 스타일만 바뀌었습니다." : "처음 상태입니다.");
+		});
+		guides.addEventListener("click", () => {
+			guides.setAttribute("aria-pressed", String(!isOn(guides)));
+			render(isOn(guides) ? "점선이 줄마다의 시작 위치입니다." : "시작선을 숨겼습니다.");
+		});
+		render("원칙을 하나씩 눌러 보세요.");
+	</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta name="robots" content="noindex" />
+	<title>흑백 테스트</title>
+	<link rel="stylesheet" href="./common.css" />
+	<style>
+		.hud { background: #1b1930; border-radius: 12px; padding: 18px 20px; }
+		.bar { display: flex; align-items: center; gap: 10px; color: #efefef; font-size: 14px; }
+		.bar + .bar { margin-top: 12px; }
+		.bar span { width: 36px; }
+		.bar i { flex: 1; height: 18px; border-radius: 4px; }
+		.gray .hud { filter: grayscale(1); }
+		h2 { margin: 0 0 8px; font-size: 14px; font-weight: 600; }
+		#panels { margin-top: 14px; }
+	</style>
+</head>
+<body>
+	<button id="toggle" type="button" aria-pressed="false">흑백으로 보기</button>
+	<div class="cols" id="panels">
+		<section>
+			<h2>A. 색상만 다름</h2>
+			<div class="hud">
+				<div class="bar"><span>체력</span><i style="background: rgb(215, 80, 70)"></i></div>
+				<div class="bar"><span>기력</span><i style="background: rgb(40, 135, 60)"></i></div>
+				<div class="bar"><span>마나</span><i style="background: rgb(60, 115, 190)"></i></div>
+			</div>
+		</section>
+		<section>
+			<h2>B. 밝기까지 다름</h2>
+			<div class="hud">
+				<div class="bar"><span>체력</span><i style="background: rgb(215, 60, 60)"></i></div>
+				<div class="bar"><span>기력</span><i style="background: rgb(90, 190, 100)"></i></div>
+				<div class="bar"><span>마나</span><i style="background: rgb(190, 225, 255)"></i></div>
+			</div>
+		</section>
+	</div>
+	<p class="note" id="message" aria-live="polite">지금은 A와 B 모두 구분됩니다. 버튼을 눌러 보세요.</p>
+
+	<script src="./common.js"></script>
+	<script>
+		const toggle = document.getElementById("toggle");
+		const panels = document.getElementById("panels");
+		const message = document.getElementById("message");
+		toggle.addEventListener("click", () => {
+			const gray = toggle.getAttribute("aria-pressed") !== "true";
+			toggle.setAttribute("aria-pressed", String(gray));
+			panels.classList.toggle("gray", gray);
+			message.textContent = gray
+				? "A는 세 막대가 거의 같은 회색이 되고, B는 여전히 구분됩니다."
+				: "지금은 A와 B 모두 구분됩니다. 버튼을 눌러 보세요.";
+		});
+	</script>
+</body>
+</html>

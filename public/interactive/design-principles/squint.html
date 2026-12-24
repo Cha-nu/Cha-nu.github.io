@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta name="robots" content="noindex" />
+	<title>흐리게 보기</title>
+	<link rel="stylesheet" href="../color-theory/common.css" />
+	<style>
+		h2 { margin: 0 0 8px; font-size: 14px; font-weight: 600; }
+		.cols { margin-top: 14px; align-items: start; }
+		.clip { overflow: hidden; border-radius: 12px; background: #11131a; }
+		.screen { padding: 24px; color: #d5d9e2; font-size: 14px; line-height: 1.5; filter: blur(var(--blur, 0px)); }
+		.screen p { margin: 0 0 8px; }
+		.screen .buttons { display: grid; gap: 8px; margin-top: 24px; }
+		.screen .buttons span { padding: 8px; border-radius: 8px; border: 1px solid #5b6172; text-align: center; }
+		.flat .buttons span { background: #f2b04a; border-color: #f2b04a; color: #1b1404; }
+		.ranked .title { color: #ffffff; font-size: 24px; font-weight: 700; line-height: 1.3; }
+		.ranked .sub { color: #a0a6b4; font-size: 12px; }
+		.ranked .main { background: #f2b04a; border-color: #f2b04a; color: #1b1404; font-weight: 600; }
+	</style>
+</head>
+<body>
+	<div class="slider">
+		<label for="blur">흐린 정도</label>
+		<input id="blur" type="range" min="0" max="8" step="1" value="0" />
+		<output id="blurOut" for="blur"></output>
+	</div>
+	<div class="cols">
+		<section>
+			<h2>A. 모두 강조함</h2>
+			<div class="clip"><div class="screen flat">
+				<p class="title">승리</p><p>획득 골드 1,250</p><p class="sub">플레이 시간 12분 40초</p>
+				<div class="buttons"><span>다음 전투</span><span>다시 하기</span><span>로비로</span></div>
+			</div></div>
+		</section>
+		<section>
+			<h2>B. 순서를 정함</h2>
+			<div class="clip"><div class="screen ranked">
+				<p class="title">승리</p><p>획득 골드 1,250</p><p class="sub">플레이 시간 12분 40초</p>
+				<div class="buttons"><span class="main">다음 전투</span><span>다시 하기</span><span>로비로</span></div>
+			</div></div>
+		</section>
+	</div>
+
+	<script src="../color-theory/common.js"></script>
+	<script>
+		const blur = document.getElementById("blur");
+		function draw() {
+			document.getElementById("blurOut").textContent = `${blur.value}px`;
+			document.body.style.setProperty("--blur", `${blur.value}px`);
+		}
+		blur.addEventListener("input", draw);
+		draw();
+	</script>
+</body>
+</html>

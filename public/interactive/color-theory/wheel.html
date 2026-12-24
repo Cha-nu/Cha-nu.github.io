@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ko">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta name="robots" content="noindex" />
+	<title>색상환 배색 실험</title>
+	<link rel="stylesheet" href="./common.css" />
+	<style>
+		#wheel { display: block; width: 100%; max-width: 250px; margin: 0 auto; touch-action: none; cursor: grab; }
+		#wheel:active { cursor: grabbing; }
+		#wheel text { fill: var(--ink); text-anchor: middle; font-size: 16px; font-weight: 600; user-select: none; }
+		#wheel text.small { fill: var(--sub); font-size: 11px; font-weight: 400; }
+		.sliders { display: grid; gap: 10px; }
+		.sliders .slider { grid-template-columns: 36px minmax(0, 1fr) 48px; }
+		.lab { margin-top: 16px; }
+		#swatches { display: flex; gap: 8px; margin-top: 6px; }
+		#swatches div { flex: 1; min-width: 0; font-size: 12px; color: var(--sub); }
+		#swatches i { display: block; height: 38px; border-radius: 8px; margin-bottom: 4px; }
+		#screen { display: flex; justify-content: center; margin-top: 20px; padding: 26px 16px; border-radius: 12px; }
+		#popup { width: 340px; max-width: 100%; padding: 18px 20px; border-radius: 12px; color: #fff; }
+		#popup header { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 18px; font-weight: 600; }
+		#badge { padding: 2px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; }
+		#popup p { margin: 14px 0 6px; font-size: 13px; }
+		#track { height: 10px; border-radius: 5px; overflow: hidden; }
+		#fill { width: 72%; height: 100%; }
+		#claim { margin-top: 18px; padding: 10px; border-radius: 8px; text-align: center; font-size: 14px; font-weight: 600; }
+	</style>
+</head>
+<body>
+	<div class="row" id="modes" role="group" aria-label="배색 방식">
+		<button type="button" data-mode="mono" aria-pressed="false">단색</button>
+		<button type="button" data-mode="analogous" aria-pressed="false">유사색</button>
+		<button type="button" data-mode="complementary" aria-pressed="true">보색</button>
+		<button type="button" data-mode="split" aria-pressed="false">분할 보색</button>
+		<button type="button" data-mode="triad" aria-pressed="false">삼각 배색</button>
+	</div>
+	<div class="cols lab">
+		<svg id="wheel" viewBox="-110 -110 220 220" role="img" aria-label="색상환. 끌어서 기준색을 돌릴 수 있고, 아래 색상 슬라이더로도 같은 조작을 할 수 있습니다.">
+			<g id="ring"></g>
+			<g id="dots"></g>
+			<text id="hueName" y="0"></text>
+			<text class="small" y="18">끌어서 돌리기</text>
+		</svg>
+		<div class="sliders">
+			<div class="slider"><label for="hue">색상</label><input id="hue" type="range" min="0" max="359" step="1" value="250" /><output id="hueOut" for="hue"></output></div>
+			<div class="slider"><label for="sat">채도</label><input id="sat" type="range" min="0" max="100" step="1" value="65" /><output id="satOut" for="sat"></output></div>
+			<div class="slider"><label for="light">명도</label><input id="light" type="range" min="15" max="85" step="1" value="58" /><output id="lightOut" for="light"></output></div>
+			<div id="swatches"></div>
+		</div>
+	</div>
+	<div id="screen">
+		<div id="popup">
+			<header><span>던전 클리어</span><span id="badge">신기록</span></header>
+			<p>경험치 72%</p>
+			<div id="track"><div id="fill"></div></div>
+			<div id="claim">보상 받기</div>
+		</div>
+	</div>
+
+	<script src="./common.js"></script>
+	<script>
+		const SVG = "http://www.w3.org/2000/svg";
+		// 기준색에서 몇 도 떨어진 색을 함께 쓰는지
+		const OFFSETS = {
+			mono: [0],
+			analogous: [0, 30, -30],
+			complementary: [0, 180],
+			split: [0, 150, 210],
+			triad: [0, 120, 240],
+		};
+		const NAMES = [
+			[15, "빨강"], [45, "주황"], [70, "노랑"], [95, "연두"], [155, "초록"],
+			[200, "청록"], [250, "파랑"], [290, "보라"], [335, "자홍"], [361, "빨강"],
+		];
+		const $ = (id) => document.getElementById(id);
+		const wheel = $("wheel");
+		const buttons = [...document.querySelectorAll("#modes button")];
+		let mode = "complementary";
+
+		function polar(radius, degree) {
+			const a = ((degree - 90) * Math.PI) / 180;
+			return `${(radius * Math.cos(a)).toFixed(2)} ${(radius * Math.sin(a)).toFixed(2)}`;
+		}
+
+		// 10도짜리 조각 36개로 색상환을 만든다.
+		const slices = Array.from({ length: 36 }, (_, i) => {
+			const from = i * 10 - 5;
+			const to = i * 10 + 5.3; // 조각 사이 틈이 보이지 않게 조금 겹친다
+			const path = document.createElementNS(SVG, "path");
+			path.setAttribute(
+				"d",
+				`M${polar(102, from)}A102 102 0 0 1 ${polar(102, to)}L${polar(64, to)}A64 64 0 0 0 ${polar(64, from)}Z`,
+			);
+			$("ring").append(path);
+			return path;
+		});
+
+		function draw() {
+			const h = Number($("hue").value);
+			const s = Number($("sat").value);
+			const l = Number($("light").value);
+			$("hueOut").textContent = `${h}°`;
+			$("satOut").textContent = `${s}%`;
+			$("lightOut").textContent = `${l}%`;
+			$("hueName").textContent =
+				s < 8 ? "무채색" : NAMES.find(([limit]) => h < limit)[1];
+			slices.forEach((path, i) => {
+				path.setAttribute("fill", toHex(hslToRgb(i * 10, s, l)));
+			});
+
+			$("dots").replaceChildren(
+				...OFFSETS[mode].map((offset, i) => {
+					const [x, y] = polar(83, h + offset).split(" ");
+					const dot = document.createElementNS(SVG, "circle");
+					dot.setAttribute("cx", x);
+					dot.setAttribute("cy", y);
+					dot.setAttribute("r", i === 0 ? 13 : 9);
+					dot.setAttribute("fill", toHex(hslToRgb(h + offset, s, l)));
+					dot.setAttribute("stroke", "var(--ink)");
+					dot.setAttribute("stroke-width", i === 0 ? 4 : 2.5);
+					return dot;
+				}),
+			);
+
+			// 단색은 색상 대신 명도를 바꿔 세 가지 색을 만든다.
+			const palette =
+				mode === "mono"
+					? [hslToRgb(h, s, l), hslToRgb(h, s, Math.min(90, l + 22)), hslToRgb(h, s, Math.max(10, l - 25))]
+					: OFFSETS[mode].map((offset) => hslToRgb(h + offset, s, l));
+
+			$("swatches").replaceChildren(
+				...palette.map((rgb) => {
+					const box = document.createElement("div");
+					const chip = document.createElement("i");
+					chip.style.background = toHex(rgb);
+					box.append(chip, toHex(rgb));
+					return box;
+				}),
+			);
+
+			const accent = palette[1];
+			const second = palette[2] ?? palette[0];
+			const quiet = Math.min(s, 40); // 넓은 면적은 채도를 낮춘다
+			$("screen").style.background = toHex(hslToRgb(h, quiet, 11));
+			$("popup").style.background = toHex(hslToRgb(h, quiet, 22));
+			$("track").style.background = toHex(hslToRgb(h, quiet, 12));
+			$("fill").style.background = toHex(palette[0]);
+			$("claim").style.background = toHex(accent);
+			$("claim").style.color = readableOn(accent);
+			$("badge").style.background = toHex(second);
+			$("badge").style.color = readableOn(second);
+		}
+
+		for (const id of ["hue", "sat", "light"]) $(id).addEventListener("input", draw);
+		for (const button of buttons) {
+			button.addEventListener("click", () => {
+				mode = button.dataset.mode;
+				for (const b of buttons) b.setAttribute("aria-pressed", String(b === button));
+				draw();
+			});
+		}
+
+		function turnTo(event) {
+			const box = wheel.getBoundingClientRect();
+			const x = event.clientX - box.left - box.width / 2;
+			const y = event.clientY - box.top - box.height / 2;
+			const degree = (Math.atan2(y, x) * 180) / Math.PI + 90;
+			$("hue").value = String(Math.round((degree + 360) % 360) % 360);
+			draw();
+		}
+		wheel.addEventListener("pointerdown", (event) => {
+			wheel.setPointerCapture(event.pointerId);
+			turnTo(event);
+		});
+		wheel.addEventListener("pointermove", (event) => {
+			if (wheel.hasPointerCapture(event.pointerId)) turnTo(event);
+		});
+		draw();
+	</script>
+</body>
+</html>

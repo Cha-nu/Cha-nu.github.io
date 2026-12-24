@@ -1,0 +1,97 @@
+/* 색 이론 글의 인터랙티브 위젯 공통 스타일. 글에는 iframe으로 들어간다. */
+:root {
+	--bg: #f4f5f7;
+	--card: #ffffff;
+	--ink: #22252b;
+	--sub: #5d6470;
+	--line: #cfd4dc;
+	--accent: #2563c9;
+	--accent-bg: #e3edfc;
+	--ok: #1f7a3d;
+	--warn: #8a5a00;
+	--bad: #b3261e;
+}
+:root.dark {
+	--bg: #20232a;
+	--card: #2a2e37;
+	--ink: #eceef2;
+	--sub: #a9b0bd;
+	--line: #4a505d;
+	--accent: #8db8ff;
+	--accent-bg: #28395a;
+	--ok: #7ad596;
+	--warn: #f0bd5c;
+	--bad: #ff9d94;
+}
+* {
+	box-sizing: border-box;
+}
+html {
+	background: var(--bg);
+}
+body {
+	margin: 0;
+	padding: 20px;
+	color: var(--ink);
+	font:
+		15px / 1.6 "Pretendard", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+	word-break: keep-all;
+}
+button {
+	font: inherit;
+	font-size: 14px;
+	color: var(--ink);
+	background: var(--card);
+	border: 1px solid var(--line);
+	border-radius: 8px;
+	padding: 7px 14px;
+	min-height: 40px;
+	cursor: pointer;
+}
+button[aria-pressed="true"] {
+	color: var(--accent);
+	background: var(--accent-bg);
+	border-color: var(--accent);
+}
+button:focus-visible,
+input:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+input[type="range"] {
+	width: 100%;
+	height: 28px;
+	margin: 0;
+	accent-color: var(--accent);
+	cursor: pointer;
+}
+.row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+.cols {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+	gap: 20px;
+	align-items: center;
+}
+.slider {
+	display: grid;
+	grid-template-columns: 72px minmax(0, 1fr) 48px;
+	gap: 10px;
+	align-items: center;
+	font-size: 14px;
+	color: var(--sub);
+}
+.slider output {
+	color: var(--ink);
+	font-weight: 600;
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+.note {
+	margin: 12px 0 0;
+	font-size: 14px;
+	color: var(--sub);
+}

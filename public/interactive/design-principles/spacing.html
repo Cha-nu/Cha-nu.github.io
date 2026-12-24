@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta name="robots" content="noindex" />
+	<title>간격으로 묶기</title>
+	<link rel="stylesheet" href="../color-theory/common.css" />
+	<style>
+		.controls { display: grid; gap: 8px; }
+		.controls .slider { grid-template-columns: 96px minmax(0, 1fr) 48px; }
+		/* 간격을 바꿔도 글 아래쪽이 밀리지 않게 높이를 고정한다. */
+		.stage { height: 330px; display: flex; flex-direction: column; justify-content: center; align-items: center; margin-top: 14px; border-radius: 12px; background: #11131a; }
+		#list { width: 240px; padding: 0 4px; color: #d5d9e2; font-size: 14px; line-height: 20px; }
+		#list div { display: flex; justify-content: space-between; }
+		#list b { color: #ffffff; font-weight: 600; }
+	</style>
+</head>
+<body>
+	<div class="controls">
+		<div class="slider"><label for="inside">그룹 안</label><input id="inside" type="range" min="4" max="20" step="4" value="12" /><output id="insideOut" for="inside"></output></div>
+		<div class="slider"><label for="between">그룹 사이</label><input id="between" type="range" min="4" max="60" step="4" value="12" /><output id="betweenOut" for="between"></output></div>
+	</div>
+	<div class="stage">
+		<div id="list">
+			<div><span>공격력</span><b>128</b></div>
+			<div><span>치명타 확률</span><b>12%</b></div>
+			<div><span>공격 속도</span><b>1.4</b></div>
+			<div data-new-group><span>화염 저항</span><b>20</b></div>
+			<div><span>냉기 저항</span><b>15</b></div>
+			<div><span>번개 저항</span><b>10</b></div>
+		</div>
+	</div>
+	<p class="note" id="message" aria-live="polite" aria-atomic="true"></p>
+
+	<script src="../color-theory/common.js"></script>
+	<script>
+		const inside = document.getElementById("inside");
+		const between = document.getElementById("between");
+		const rows = [...document.querySelectorAll("#list div")];
+
+		function draw() {
+			const a = Number(inside.value);
+			const b = Number(between.value);
+			document.getElementById("insideOut").textContent = `${a}px`;
+			document.getElementById("betweenOut").textContent = `${b}px`;
+			rows.forEach((row, i) => {
+				if (i > 0) row.style.marginTop = `${"newGroup" in row.dataset ? b : a}px`;
+			});
+			document.getElementById("message").textContent =
+				`그룹 사이 간격이 그룹 안 간격의 ${(b / a).toFixed(1)}배입니다.`;
+		}
+		inside.addEventListener("input", draw);
+		between.addEventListener("input", draw);
+		draw();
+	</script>
+</body>
+</html>
