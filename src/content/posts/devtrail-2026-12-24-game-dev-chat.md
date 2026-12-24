@@ -112,7 +112,7 @@ if not force and (chat["hold"] or queue[0]["id"] in editing):
 
 ![고치기 전. 멈추기와 보내기 버튼이 입력창 밖으로 나가 노트의 저장 버튼과 겹쳐 있다](/images/devlog/devtrail/2026-12-24/04_input_bar_before.png)
 
-*고치기 전입니다. 멈추기와 보내기 버튼이 오른쪽 노트 위에 겹칩니다.*
+*고치기 전입니다. 멈추기와 보내기 버튼이 오른쪽 노트 위에 겹칩니다. 화면 색은 지금 버전에 맞춰 다시 찍었습니다.*
 
 ![고친 뒤. 화면 확인 선택 칸과 멈추기, 보내기 버튼이 입력창 안의 둘째 줄에 있다](/images/devlog/devtrail/2026-12-24/05_input_bar_after.png)
 

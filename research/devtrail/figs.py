@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 plt.rcParams["font.family"] = ["Noto Sans CJK KR", "Malgun Gothic"]; plt.rcParams["axes.unicode_minus"] = False
 os.makedirs("fig", exist_ok=True)
-ACC = "#176b5b"; INK = "#222"; BG = "#f2f2f2"; LINE = "#9a9a9a"
+ACC = "#1a75ad"; INK = "#222"; BG = "#f2f2f2"; LINE = "#9a9a9a"
 
 
 def box(ax, x, y, w, h, title, sub=None, accent=False, fs=13):

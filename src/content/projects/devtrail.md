@@ -30,7 +30,7 @@ devtrail은 AI 에이전트와 게임을 만들 때 쓰는 개인용 작업 도�
 
 ![devtrail 구조도. 왼쪽 대화창이 HTTP로 가운데 devtrail의 대화와 대기열에 연결되고, 오른쪽 에이전트인 Claude Code와 Codex를 실행해 답을 받는다. 에이전트는 훅과 명령으로 기록, 인계, 그림, 할 일 기능을 쓴다. 아래 프로젝트 폴더에는 화면 찍기 명령, .devtrail 폴더, 게임 파일이 있다](/images/projects/devtrail/01_architecture.png)
 
-*초록 테두리가 devtrail이 맡는 부분입니다. 에이전트는 설치된 Claude Code와 Codex를 그대로 실행합니다.*
+*파란 테두리가 devtrail이 맡는 부분입니다. 에이전트는 설치된 Claude Code와 Codex를 그대로 실행합니다.*
 
 devtrail은 두 부분으로 나뉩니다. 아래쪽의 명령줄 도구가 먼저 만든 핵심이고, 대화창은 그 위에 얹은 화면입니다. 그래서 대화창을 쓰지 않고 터미널에서 에이전트를 직접 써도 기록과 인계 기능을 그대로 쓸 수 있습니다.
 
