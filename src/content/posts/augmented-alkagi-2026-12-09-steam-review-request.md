@@ -6,7 +6,7 @@ category: 개발일지
 project: augmented-alkagi
 tags: ["Steam", "Steamworks", "출시"]
 image: /images/augmented-alkagi-2026-12-09-steam-review-request/01_main_release_progress.png
-draft: true
+draft: false
 ---
 
 ## 요구사항
