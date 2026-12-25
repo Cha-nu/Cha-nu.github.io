@@ -10,7 +10,7 @@ engine: "Unreal Engine"    # 확인 필요: 버전
 stack: ["C++", "Behavior Tree", "AI Perception", "Fog of War"]
 cover: /images/devlog/project-d/2026-11-08/06_loading_screen.png
 order: 70
-draft: true
+draft: false
 ---
 
 ## 어떤 프로젝트인가
@@ -32,9 +32,6 @@ ProjectD는 6명이 한 달 동안 함께 개발한 쿼터뷰 익스트랙션 �
 *DebugLevel에서 촬영한 전장의 안개 화면입니다. 안개 속에서는 지형만 보여야 하는데, 적과 물체까지 함께 보입니다. 아직 고치지 못한 버그입니다.*
 
 <!-- TODO: 적 종류, 행동 패턴, 감지 방식(시야·청각 등)을 받아서 구체적으로 채웁니다. -->
-
----
-## 기술적으로 어려웠던 점
 
 <!-- TODO: 적 AI 관련 핵심 기술·트러블슈팅 글이 생기면 연결합니다. -->
 
