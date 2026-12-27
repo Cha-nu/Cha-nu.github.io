@@ -64,6 +64,8 @@ src/data/bilibili-data.json
 research/**/fig/
 research/**/*.npy
 research/**/*.json
+# 셀레나 글의 걷기 수치를 다시 재는 원본 값이라 올린다
+!research/selena/motion_tracks.json
 research/**/*.csv
 __pycache__/
 

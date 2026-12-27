@@ -13,6 +13,7 @@ import numpy as np
 from PIL import Image
 
 DTYPE = {5120: "i1", 5121: "u1", 5122: "<i2", 5123: "<u2", 5125: "<u4", 5126: "<f4"}
+SWAY = ("hair_", "bang", "ribbon_", "skirt_", "coat_", "sleeve", "chain_", "charm", "earring", "ear_", "pouch", "breast", "braid", "lock", "side_", "stone")
 WIDTH = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4, "MAT4": 16}
 
 
@@ -49,7 +50,10 @@ def main(path):
     box = np.max(high, 0) - np.min(low, 0)
     print(f"합계 {total:,}")
     print(f"전체 높이(장식 포함) {box[1]:.3f}m, 폭 {box[0]:.3f}m")
-    print(f"뼈 {sum(len(s['joints']) for s in g.get('skins', []))}개")
+    bones = [g["nodes"][j]["name"] for s in g.get("skins", [])[:1] for j in s["joints"]]
+    sway = [b for b in bones if b.startswith(SWAY)]
+    helper = [b for b in bones if b.startswith("ik_")]
+    print(f"뼈 {len(bones)}개 (몸 {len(bones) - len(sway) - len(helper)}, 흔들리는 뼈 {len(sway)}, IK 도우미 {len(helper)})")
     print("텍스처")
     for im in g.get("images", []):
         v = g["bufferViews"][im["bufferView"]]
