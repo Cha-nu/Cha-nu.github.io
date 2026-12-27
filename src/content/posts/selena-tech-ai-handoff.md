@@ -6,7 +6,7 @@ category: 핵심 기술
 project: selena
 tags: ["AI", "캐릭터 모델링", "Blender", "프롬프트"]
 image: /images/devlog/selena/2026-12-26/03_topology.png
-draft: true
+draft: false
 ---
 
 ## 들어가며

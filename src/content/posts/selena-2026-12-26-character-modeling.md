@@ -7,7 +7,7 @@ category: 개발일지
 project: selena
 tags: ["Blender", "Python", "캐릭터 모델링", "리토폴로지", "AI"]
 image: /images/devlog/selena/2026-12-26/01_result.png
-draft: true
+draft: false
 ---
 
 ## 들어가며

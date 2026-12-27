@@ -6,7 +6,7 @@ category: 핵심 기술
 project: selena
 tags: ["Blender", "Python", "캐릭터 모델링", "리토폴로지", "툰 셰이딩", "AI"]
 image: /images/devlog/selena/2026-12-26/02_pipeline.png
-draft: true
+draft: false
 ---
 
 ## 들어가며

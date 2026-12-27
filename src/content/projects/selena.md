@@ -5,12 +5,12 @@ start: "2026-12"
 period: "2026.12 ~"
 status: 진행 중
 team: "개인"
-role: "캐릭터 방향과 요구사항, 결과 검수와 수정 지시 (모델링 스크립트는 Claude로 작성)"   # 확인 필요
+role: "캐릭터 방향과 요구사항, 결과 검수와 수정 지시 (모델링 스크립트는 Claude로 작성)"
 engine: "Unreal Engine 5.4+"
 stack: ["Blender", "Python", "HLSL", "Claude"]
 cover: /images/devlog/selena/2026-12-26/01_result.png
-order: 78                  # 확인 필요: 목록에서의 위치
-draft: true
+order: 78
+draft: false
 ---
 
 ## 어떤 프로젝트인가
