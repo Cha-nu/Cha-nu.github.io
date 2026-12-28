@@ -936,19 +936,20 @@ html.is-page-transitioning #header-waves {
 .banner-page-overlay {
   align-items: center;
   justify-content: center;
-  will-change: opacity, transform, filter;
+  /* will-change를 두면 글자가 축소된 해상도로 남아 흐려질 수 있어 뺐다 */
 }
 
+/* 등장 애니메이션이 끝난 뒤에도 지금까지처럼 그림자 없이 보이게 한다 */
 .banner-page-overlay .page-overlay-title {
-  will-change: opacity, transform, filter;
+  filter: none;
 }
 
 .banner-page-overlay .page-overlay-title.anim-in {
-  animation: overlayTitleIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+  animation: overlayTitleIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s backwards;
 }
 
 .banner-page-overlay .page-overlay-meta.anim-in {
-  animation: overlayMetaIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+  animation: overlayMetaIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.3s backwards;
 }
 
 @keyframes overlayTitleIn {

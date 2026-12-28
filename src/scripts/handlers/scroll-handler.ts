@@ -92,13 +92,28 @@ export class ScrollHandler {
 		func: T,
 		limit: number,
 	): (...args: Parameters<T>) => void {
+		// 제한 시간 안에 들어온 마지막 호출을 버리지 않고 끝에 한 번 실행한다.
+		// 버리면 맨 위로 빠르게 올렸을 때 배너 제목이 반투명·축소 상태로 멈춘다.
 		let inThrottle = false;
+		let pendingArgs: Parameters<T> | null = null;
 		return function (this: any, ...args: Parameters<T>) {
-			if (!inThrottle) {
-				func.apply(this, args);
-				inThrottle = true;
-				setTimeout(() => (inThrottle = false), limit);
+			if (inThrottle) {
+				pendingArgs = args;
+				return;
 			}
+			const run = (runArgs: Parameters<T>) => {
+				inThrottle = true;
+				func.apply(this, runArgs);
+				setTimeout(() => {
+					inThrottle = false;
+					if (pendingArgs) {
+						const nextArgs = pendingArgs;
+						pendingArgs = null;
+						run(nextArgs);
+					}
+				}, limit);
+			};
+			run(args);
 		};
 	}
 }

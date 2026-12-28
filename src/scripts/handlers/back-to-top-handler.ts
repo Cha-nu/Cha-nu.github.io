@@ -206,7 +206,10 @@ export class BackToTopHandler {
 		const progress = Math.min(scrollTop / bannerHeight, 1);
 
 		overlay.style.opacity = String(1 - progress);
-		overlay.style.transform = `translateY(${-progress * 30}px) scale(${1 - progress * 0.05})`;
+		// scale을 쓰면 축소된 크기로 그려진 글자가 맨 위로 돌아왔을 때 늘어나 흐려진다.
+		// 정수 px 이동만 하고, 맨 위에서는 transform을 없앤다.
+		const offset = Math.round(progress * 30);
+		overlay.style.transform = offset ? `translateY(${-offset}px)` : "";
 	}
 
 	/**
