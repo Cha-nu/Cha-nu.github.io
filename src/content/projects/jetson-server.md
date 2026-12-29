@@ -1,0 +1,49 @@
+---
+title: "Jetson 게임 서버"
+summary: "Jetson Orin NX 한 대에서 C++ 게임 서버를 만들고 마인크래프트 서버를 운영하며, 지연을 재고 줄이는 개인 프로젝트"
+start: "2026-12"
+period: "2026.12 ~"
+status: 진행 중
+team: "개인"
+role: "기획, 요구사항 정리, 서버 운영, AI 도구(Claude Code)를 사용한 구현과 측정"
+stack: ["C++17", "Boost.Asio", "Python", "Linux", "Jetson Orin NX"]
+cover: /images/devlog/jetson-server/2026-12-29/01_architecture.png
+links:
+  - { label: "GitHub", url: "https://github.com/Cha-nu/asio-dedicated-server" }
+order: 82                  # 확인 필요: 목록에서의 위치
+draft: false
+---
+
+## 어떤 프로젝트인가
+
+NVIDIA Jetson Orin NX 16GB 한 대를 게임 서버로 쓰는 개인 프로젝트입니다. C++과 Boost.Asio로 게임 서버를 직접 만들어 구조를 익히고, 같은 장비에서 친구와 할 마인크래프트 서버를 운영합니다.
+
+두 가지를 함께 하면서 지연이 어디에서 생기는지 재고, 만든 것이 실제로 도움이 되는지 비교합니다.
+
+---
+
+## 시스템 구조
+
+![접속 구조도. 친구 PC는 playit.gg 중계 서버를 거쳐, 집 안의 PC는 UDP 터널을 거쳐 Jetson의 마인크래프트 서버에 접속한다](/images/devlog/jetson-server/2026-12-29/01_architecture.png)
+
+*주황색 테두리가 새로 만든 부분입니다. UDP 터널은 봇으로만 시험했습니다.*
+
+---
+
+## 내가 맡은 것
+
+- 요구사항: 무엇을 만들고 어떤 지연을 줄일지 정했습니다.
+- 운영: 서버를 열고 친구와 플레이하며 문제를 찾았습니다.
+- 구현: C++ 서버, UDP 터널, 접속 감시기는 Claude Code와 함께 만들었습니다.
+
+---
+
+## 기술적으로 어려웠던 점
+
+- [지연 측정과 서버 점검](/posts/jetson-server-2026-12-29-server-tuning/): Wi-Fi, 패킷 손실, CPU로 나눠 지연을 재고, 공개 전에 월드 버전과 백업 문제를 정리했습니다.
+
+---
+
+## 돌아보며
+
+<!-- TODO: 진행 중인 프로젝트라 비워 둡니다. -->
