@@ -69,13 +69,15 @@ def bench():
     return im
 
 
-read = lambda n: open(os.path.join(SRC, n), encoding="utf-8").read()
-pic = lambda n: Image.open(os.path.join(SRC, n)).convert("RGB")
-desk([(window(bench(), "서버 비교"), (50, 40))], "01_server_bench.png", (1160, 520))
-desk([(window(flow(), "서버 구조"), (50, 44))], "02_structure.png", (1260, 700))
-a, b = pic("before.png"), pic("after.png"); s = 620 / a.width; a, b = (i.resize((620, int(i.height * s)), Image.LANCZOS) for i in (a, b))
-desk([(window(a, "한옥마을: 바꾸기 전"), (40, 40)), (window(b, "한옥마을: 바꾼 뒤"), (700, 40))], "03_hanok_before_after.png", (1360, a.height + 150), "월드 파일의 블록을 읽어 그린 그림입니다. 게임 화면이 아닙니다.")
-for name, src, title, w in (("04_hanok_check.png", "check.txt", "한옥마을 검사", 960), ("05_deploy_log.png", "deploy.txt", "자동 반영 기록", 1000)):
-    t = terminal(read(src), w); desk([(window(t, title, True), (60, 40))], name, (w + 120, t.height + 140))
-desk([(window(pic("tab2.png"), "마인크래프트 서버 관리"), (60, 44))], "06_panel_commands.png", (1080, 790))
-desk([(window(pic("tab3.png"), "마인크래프트 서버 관리"), (60, 44))], "07_panel_cli.png", (1080, 790))
+if __name__ != "__main__": SRC = None
+else:
+    read = lambda n: open(os.path.join(SRC, n), encoding="utf-8").read()
+    pic = lambda n: Image.open(os.path.join(SRC, n)).convert("RGB")
+    desk([(window(bench(), "서버 비교"), (50, 40))], "01_server_bench.png", (1160, 520))
+    desk([(window(flow(), "서버 구조"), (50, 44))], "02_structure.png", (1260, 700))
+    a, b = pic("before.png"), pic("after.png"); s = 620 / a.width; a, b = (i.resize((620, int(i.height * s)), Image.LANCZOS) for i in (a, b))
+    desk([(window(a, "한옥마을: 바꾸기 전"), (40, 40)), (window(b, "한옥마을: 바꾼 뒤"), (700, 40))], "03_hanok_before_after.png", (1360, a.height + 150), "월드 파일의 블록을 읽어 그린 그림입니다. 게임 화면이 아닙니다.")
+    for name, src, title, w in (("04_hanok_check.png", "check.txt", "한옥마을 검사", 960), ("05_deploy_log.png", "deploy.txt", "자동 반영 기록", 1000)):
+        t = terminal(read(src), w); desk([(window(t, title, True), (60, 40))], name, (w + 120, t.height + 140))
+    desk([(window(pic("tab2.png"), "마인크래프트 서버 관리"), (60, 44))], "06_panel_commands.png", (1080, 790))
+    desk([(window(pic("tab3.png"), "마인크래프트 서버 관리"), (60, 44))], "07_panel_cli.png", (1080, 790))

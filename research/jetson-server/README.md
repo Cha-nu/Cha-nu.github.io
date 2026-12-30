@@ -17,3 +17,5 @@ python3 make_figs.py <출력 폴더> [캡처 원본]
 
 - `data/server_bench.txt`: 2026-12-30 측정. 접속자 없이 한 서버씩 돌린 값입니다.
 - `data/hanok_check.txt`, `data/deploy_log.txt`: 2026-12-31 실제 출력에서 옮겼습니다.
+- `python3 load_charts.py x <출력 폴더>`: 부하 테스트 글의 그래프 두 개입니다. (`data/loadtest.csv`, `data/pregen.csv`)
+- `data/loadtest_summary.txt`: 2026-12-31 부하 테스트 요약입니다. 음성 양은 조각 수에서 계산한 추정값입니다.
