@@ -1,0 +1,5 @@
+$ journalctl -u mc-deploy   # 디스코드로도 같은 내용을 보냅니다
+01:21:42  Starting Apply merged changes of the team repository...
+01:21:58  서버에 새 내용을 반영했어요 (065a3b1)
+01:21:58  파일: vacation-map.zip, vacation-start.zip
+01:21:58  mc-deploy.service: Deactivated successfully.

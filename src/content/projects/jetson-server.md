@@ -41,6 +41,10 @@ NVIDIA Jetson Orin NX 16GB 한 대를 게임 서버로 쓰는 개인 프로젝�
 ## 기술적으로 어려웠던 점
 
 - [지연 측정과 서버 점검](/posts/jetson-server-2026-12-29-server-tuning/): Wi-Fi, 패킷 손실, CPU로 나눠 지연을 재고, 공개 전에 월드 버전과 백업 문제를 정리했습니다.
+- [Fabric 전환과 백업](/posts/jetson-server-2026-12-31-fabric-backup/): 세 가지 서버를 같은 조건으로 비교하고, 복원과 재부팅을 시험했습니다.
+- [한옥마을 시작 지점](/posts/jetson-server-2026-12-31-hanok-village/): 걸어갈 수 있는 칸을 계산해, 길만 걷는 마을이 되었는지 확인했습니다.
+- [GitHub 자동 반영](/posts/jetson-server-2026-12-31-auto-deploy/): 합친 내용을 서버에 넣고, 실패하면 되돌리게 했습니다.
+- [서버 관리 창](/posts/jetson-server-2026-12-31-admin-window/): 정해진 동작에만 권한을 주는 방식으로 만들었습니다.
 
 ---
 

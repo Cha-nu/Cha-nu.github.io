@@ -1,0 +1,9 @@
+$ check.py 적용-전 실제-서버
+PASS nothing left outside the village
+PASS no snow on the ground
+PASS houses unchanged
+PASS a player can only reach the road
+PASS no fall into the void
+PASS the door can be reached
+PASS the chest can be reached
+PASS the sheep stays within 2 blocks of the road
