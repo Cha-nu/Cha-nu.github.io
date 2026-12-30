@@ -1,4 +1,4 @@
-"""[Jetson 게임 서버] 부하 테스트 글의 그림. 사용: python3 load_charts.py x <출력 폴더>   (자료: data/loadtest.csv, data/pregen.csv)"""
+"""[Jetson 게임 서버] 부하 테스트 글의 그림. 사용: python3 load_charts.py x <출력 폴더>   (자료: data/loadtest.txt, data/pregen.txt)"""
 import csv, io, os, sys
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -21,7 +21,7 @@ def bare(ax):
 
 
 def timeline():
-    r = rows("loadtest.csv"); fig, axs = plt.subplots(1, 3, figsize=(11.2, 4.6), sharey=True, gridspec_kw={"width_ratios": [10, 5, 3.2], "wspace": .08})
+    r = rows("loadtest.txt"); fig, axs = plt.subplots(1, 3, figsize=(11.2, 4.6), sharey=True, gridspec_kw={"width_ratios": [10, 5, 3.2], "wspace": .08})
     fig.subplots_adjust(left=.06, right=.985, top=.72, bottom=.14)
     fig.text(.02, .93, "멀리 흩어질 때만 서버 속도가 20에서 8 TPS로 떨어졌다", fontsize=18, weight="bold"); fig.text(.02, .865, "서버 속도(TPS), 5초마다 측정. 20이 정상", color=GREY)
     for ax, (k, t) in zip(axs, (("spread", "흩어져 활동 (10분)"), ("gathered", "한곳에 모임 (5분)"), ("far", "멀리 보내기 (3분)"))):
@@ -33,7 +33,7 @@ def timeline():
 
 
 def pregen():
-    r = rows("pregen.csv"); fig, ax = plt.subplots(figsize=(10.2, 3.7)); fig.subplots_adjust(left=.17, right=.95, top=.70, bottom=.08)
+    r = rows("pregen.txt"); fig, ax = plt.subplots(figsize=(10.2, 3.7)); fig.subplots_adjust(left=.17, right=.95, top=.70, bottom=.08)
     fig.text(.02, .91, "땅을 미리 만들자 가장 긴 멈춤이 7~8초대에서 0.4초 이하로 줄었다", fontsize=18, weight="bold"); fig.text(.02, .82, "가장 긴 멈춤(초), 봇 8명을 1,000칸 밖으로 보냄, 두 번씩 측정", color=GREY)
     for i, (k, t) in enumerate((("plain", "원래 땅"), ("pregen", "미리 만든 땅"))):
         for j, x in enumerate(y for y in r if y["map"] == k):
