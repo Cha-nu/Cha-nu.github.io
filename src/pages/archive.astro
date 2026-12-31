@@ -4,12 +4,13 @@ import CategoryBar from "@components/features/posts/CategoryBar.astro";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import MainGridLayout from "@layouts/MainGridLayout.astro";
-import { getSortedPostsList } from "@utils/content-utils";
+import { getSortedPostsList, isProjectOnlyPost } from "@utils/content-utils";
 import { getCollection } from "astro:content";
 
 import { siteConfig } from "../config";
 
-const sortedPostsList = await getSortedPostsList();
+// 프로젝트별 보기(?project=)에 쓰려고 프로젝트 전용 글도 받는다. 평소에는 ArchivePanel이 숨긴다.
+const sortedPostsList = await getSortedPostsList(true);
 
 const showCategoryBar = siteConfig.postListLayout.categoryBar?.enable ?? false;
 
@@ -37,6 +38,8 @@ const posts = sortedPostsList.map((post) => ({
 		// 카드용(사용자 요청으로 추가)
 		description: post.data.description || undefined,
 		image: post.data.image || firstBodyImage.get(post.id),
+		project: post.data.project,
+		projectOnly: isProjectOnlyPost(post),
 	},
 }));
 

@@ -82,6 +82,11 @@ export function getCategoryUrl(category: string | null): string {
 	return url(`/archive/?category=${encodeURIComponent(category.trim())}`);
 }
 
+/** 프로젝트별 글 모아 보기 주소(사용자 요청으로 추가). */
+export function getProjectArchiveUrl(projectId: string): string {
+	return url(`/archive/?project=${encodeURIComponent(projectId)}`);
+}
+
 export function getDir(path: string): string {
 	// 移除文件扩展名
 	const pathWithoutExt = removeFileExtension(path);

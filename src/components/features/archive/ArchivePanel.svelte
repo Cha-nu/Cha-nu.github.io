@@ -16,6 +16,8 @@ const params = new URLSearchParams(window.location.search);
 tags = params.has("tag") ? params.getAll("tag") : [];
 categories = params.has("category") ? params.getAll("category") : [];
 const uncategorized = params.get("uncategorized");
+// 카테고리 바의 프로젝트 줄에서 고른 프로젝트 id(사용자 요청으로 추가)
+const project = params.get("project");
 
 let groups = $state<Group[]>([]);
 
@@ -28,7 +30,10 @@ function formatTag(tagList: string[]) {
 }
 
 onMount(async () => {
-	let filteredPosts: Post[] = sortedPosts;
+	// 프로젝트를 고르면 그 프로젝트의 글을 모두, 아니면 프로젝트 전용 글을 뺀 목록을 보여 준다.
+	let filteredPosts: Post[] = sortedPosts.filter((post) =>
+		project ? post.data.project === project : !post.data.projectOnly,
+	);
 
 	if (tags.length > 0) {
 		filteredPosts = filteredPosts.filter(

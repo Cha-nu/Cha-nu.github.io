@@ -3,7 +3,7 @@ import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import { initPostIdMap } from "@utils/permalink-utils";
 import { comparePublishedDatesDescending } from "@utils/post-date-utils";
-import { getCategoryUrl, getPostUrl } from "@utils/url-utils";
+import { getCategoryUrl, getPostUrl, getProjectArchiveUrl } from "@utils/url-utils";
 
 /*
  * 프로젝트 전용 글(사용자 요청으로 블로그 목록에서 분리).
@@ -99,7 +99,10 @@ export interface PostForList {
 	data: CollectionEntry<"posts">["data"];
 	url?: string; // 预计算的文章 URL
 }
-export async function getSortedPostsList(): Promise<PostForList[]> {
+export async function getSortedPostsList(
+	// 아카이브의 프로젝트별 보기에서만 true로 불러 프로젝트 전용 글까지 받는다.
+	includeProjectOnly = false,
+): Promise<PostForList[]> {
 	const sortedFullPosts = await getRawSortedPosts();
 
 	// 初始化文章 ID 映射（用于 permalink 功能）
@@ -108,7 +111,7 @@ export async function getSortedPostsList(): Promise<PostForList[]> {
 	// delete post.body，并预计算 URL
 	// 프로젝트 전용 글은 아카이브·카테고리 바·랜덤 글에서 뺀다(사용자 요청).
 	const sortedPostsList = sortedFullPosts
-		.filter((post) => !isProjectOnlyPost(post))
+		.filter((post) => includeProjectOnly || !isProjectOnlyPost(post))
 		.map((post) => ({
 		id: post.id,
 		data: post.data,
@@ -192,6 +195,36 @@ export async function getCategoryList(): Promise<Category[]> {
 		});
 	}
 	return ret;
+}
+
+export interface ProjectCategory {
+	id: string;
+	name: string;
+	count: number;
+	url: string;
+}
+
+/**
+ * 카테고리 바 둘째 줄에 쓰는 프로젝트 목록(사용자 요청으로 추가).
+ * 프로젝트를 고르면 핵심 기술·트러블슈팅까지 모두 보이므로 개수에도 넣는다.
+ * 글이 없는 프로젝트는 빼고, 순서는 프로젝트 목록 페이지와 같다.
+ */
+export async function getProjectCategoryList(): Promise<ProjectCategory[]> {
+	const posts = await getRawSortedPosts();
+	const projects = await getCollection(
+		"projects",
+		({ data }) => import.meta.env.DEV || !data.draft,
+	);
+	return projects
+		.sort((a, b) => a.data.order - b.data.order)
+		.map(({ id, data }) => ({
+			id,
+			// "딱대 (Justick)"처럼 괄호로 붙인 다른 이름은 버튼에서 뗀다.
+			name: data.title.replace(/\s*\([^)]*\)\s*$/, ""),
+			count: posts.filter((post) => post.data.project === id).length,
+			url: getProjectArchiveUrl(id),
+		}))
+		.filter((project) => project.count > 0);
 }
 
 /**

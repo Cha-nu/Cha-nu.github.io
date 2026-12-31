@@ -3,10 +3,16 @@ import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import { Icon } from "astro-icon/components";
 
-import { getCategoryList, getSortedPostsList } from "@/utils/content-utils";
+import {
+	getCategoryList,
+	getProjectCategoryList,
+	getSortedPostsList,
+} from "@/utils/content-utils";
 import { getCategoryUrl, url } from "@/utils/url-utils";
 
 const categories = await getCategoryList();
+// 둘째 줄: 프로젝트별 글 모아 보기(사용자 요청으로 추가)
+const projects = await getProjectCategoryList();
 const totalPosts = (await getSortedPostsList()).length;
 const homeUrl = url("/");
 const archiveUrl = url("/archive/");
@@ -60,6 +66,40 @@ const archiveUrl = url("/archive/");
 			<div class="scroll-fade scroll-fade-right" aria-hidden="true"></div>
 		</div>
 	</div>
+	{
+		projects.length > 0 && (
+			<div class="category-bar-inner flex gap-2 mt-2">
+				<a
+					href={url("/projects/")}
+					class="category-pill text-sm px-3 py-1 rounded-lg whitespace-nowrap shrink-0
+				   transition-colors duration-200 flex items-center justify-center"
+				>
+					{i18n(I18nKey.projects)}
+				</a>
+				<div class="category-divider shrink-0" />
+				<div class="scroll-area relative">
+					<div class="scroll-fade scroll-fade-left" aria-hidden="true" />
+					<div class="category-scroll flex gap-2 overflow-x-auto">
+						{projects.map((project) => (
+							<a
+								href={project.url}
+								class="category-pill text-sm px-3 py-1 rounded-lg whitespace-nowrap
+								   transition-colors duration-200 flex items-center justify-center"
+								data-project-id={project.id}
+								data-project-name={project.name}
+							>
+								{project.name}
+								<span class="text-xs opacity-60 ml-1">
+									{project.count}
+								</span>
+							</a>
+						))}
+					</div>
+					<div class="scroll-fade scroll-fade-right" aria-hidden="true" />
+				</div>
+			</div>
+		)
+	}
 </div>
 
 <style>
@@ -170,6 +210,7 @@ const archiveUrl = url("/archive/");
 		const pills = bar.querySelectorAll<HTMLAnchorElement>(".category-pill");
 		const params = new URLSearchParams(window.location.search);
 		const activeCategory = params.get("category") || "";
+		const activeProject = params.get("project") || "";
 		const hasTag = params.has("tag");
 		const hasUncategorized = params.has("uncategorized");
 
@@ -179,6 +220,12 @@ const archiveUrl = url("/archive/");
 			bar.querySelector<HTMLAnchorElement>(
 				'.category-pill[data-category-name=""]',
 			)?.setAttribute("data-active", "");
+		} else if (activeProject) {
+			pills.forEach((pill) => {
+				if (pill.getAttribute("data-project-id") === activeProject) {
+					pill.setAttribute("data-active", "");
+				}
+			});
 		} else if (activeCategory) {
 			pills.forEach((pill) => {
 				if (
@@ -197,7 +244,8 @@ const archiveUrl = url("/archive/");
 		const activePill = bar.querySelector<HTMLAnchorElement>(
 			".category-pill[data-active]",
 		);
-		const scroll = bar.querySelector<HTMLElement>(".category-scroll");
+		// 줄이 둘이라 고른 버튼이 든 줄만 스크롤한다.
+		const scroll = activePill?.closest<HTMLElement>(".category-scroll");
 		if (activePill && scroll) {
 			const scrollLeft =
 				activePill.offsetLeft -
@@ -210,12 +258,14 @@ const archiveUrl = url("/archive/");
 		}
 
 		// 更新横幅标题：归档页有分类筛选时显示分类名
-		if (isArchive && activeCategory) {
+		const bannerName =
+			activePill?.getAttribute("data-project-name") || activeCategory;
+		if (isArchive && bannerName) {
 			const bannerTitle = document.querySelector(
 				".banner-page-title-text",
 			);
 			if (bannerTitle) {
-				bannerTitle.textContent = decodeURIComponent(activeCategory);
+				bannerTitle.textContent = bannerName;
 			}
 		}
 	}
@@ -226,26 +276,24 @@ const archiveUrl = url("/archive/");
 			return;
 		}
 
-		const scroll = bar.querySelector<HTMLElement>(".category-scroll");
-		if (!scroll) {
-			return;
-		}
+		// 카테고리 줄과 프로젝트 줄에 각각 건다.
+		bar.querySelectorAll<HTMLElement>(".category-scroll").forEach((scroll) => {
+			// 鼠标滚轮横向滚动
+			scroll.addEventListener(
+				"wheel",
+				(e) => {
+					if (scroll.scrollWidth <= scroll.clientWidth) {
+						return;
+					}
+					e.preventDefault();
+					scroll.scrollLeft += e.deltaY;
+				},
+				{ passive: false },
+			);
 
-		// 鼠标滚轮横向滚动
-		scroll.addEventListener(
-			"wheel",
-			(e) => {
-				if (scroll.scrollWidth <= scroll.clientWidth) {
-					return;
-				}
-				e.preventDefault();
-				scroll.scrollLeft += e.deltaY;
-			},
-			{ passive: false },
-		);
-
-		// 监听滚动更新提示图标
-		scroll.addEventListener("scroll", updateScrollHint);
+			// 监听滚动更新提示图标
+			scroll.addEventListener("scroll", updateScrollHint);
+		});
 		window.addEventListener("resize", updateScrollHint);
 		updateScrollHint();
 	}
@@ -255,9 +303,13 @@ const archiveUrl = url("/archive/");
 		if (!bar) {
 			return;
 		}
-		const scroll = bar.querySelector<HTMLElement>(".category-scroll");
-		const fadeLeft = bar.querySelector<HTMLElement>(".scroll-fade-left");
-		const fadeRight = bar.querySelector<HTMLElement>(".scroll-fade-right");
+		bar.querySelectorAll<HTMLElement>(".scroll-area").forEach(updateAreaHint);
+	}
+
+	function updateAreaHint(area: HTMLElement) {
+		const scroll = area.querySelector<HTMLElement>(".category-scroll");
+		const fadeLeft = area.querySelector<HTMLElement>(".scroll-fade-left");
+		const fadeRight = area.querySelector<HTMLElement>(".scroll-fade-right");
 		if (!scroll || !fadeLeft || !fadeRight) {
 			return;
 		}
