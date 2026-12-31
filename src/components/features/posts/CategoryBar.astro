@@ -24,10 +24,10 @@ const archiveUrl = url("/archive/");
 	data-home-path={homeUrl}
 	data-archive-path={archiveUrl}
 >
-	<div class="category-bar-inner flex gap-2">
+	<div class="category-bar-inner">
 		<a
 			href={homeUrl}
-			class="category-pill text-sm px-2 py-1 rounded-lg shrink-0
+			class="category-pill category-home text-sm px-2 py-1 rounded-lg shrink-0
 				   transition-colors duration-200 flex items-center justify-center"
 			data-category-name=""
 			aria-label={i18n(I18nKey.home)}
@@ -46,6 +46,9 @@ const archiveUrl = url("/archive/");
 		<div class="category-divider shrink-0"></div>
 		<div class="scroll-area relative">
 			<div class="scroll-fade scroll-fade-left" aria-hidden="true"></div>
+			<button type="button" class="scroll-btn scroll-btn-left" data-scroll-dir="-1" aria-label="왼쪽으로 넘기기" tabindex="-1">
+				<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+			</button>
 			<div class="category-scroll flex gap-2 overflow-x-auto">
 				{
 					categories.map((cat) => (
@@ -64,11 +67,14 @@ const archiveUrl = url("/archive/");
 				}
 			</div>
 			<div class="scroll-fade scroll-fade-right" aria-hidden="true"></div>
+			<button type="button" class="scroll-btn scroll-btn-right" data-scroll-dir="1" aria-label="오른쪽으로 넘기기" tabindex="-1">
+				<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+			</button>
 		</div>
 	</div>
 	{
 		projects.length > 0 && (
-			<div class="category-bar-inner flex gap-2 mt-2">
+			<div class="category-bar-inner">
 				<a
 					href={url("/projects/")}
 					class="category-pill text-sm px-3 py-1 rounded-lg whitespace-nowrap shrink-0
@@ -79,6 +85,9 @@ const archiveUrl = url("/archive/");
 				<div class="category-divider shrink-0" />
 				<div class="scroll-area relative">
 					<div class="scroll-fade scroll-fade-left" aria-hidden="true" />
+					<button type="button" class="scroll-btn scroll-btn-left" data-scroll-dir="-1" aria-label="왼쪽으로 넘기기" tabindex="-1">
+						<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+					</button>
 					<div class="category-scroll flex gap-2 overflow-x-auto">
 						{projects.map((project) => (
 							<a
@@ -96,6 +105,9 @@ const archiveUrl = url("/archive/");
 						))}
 					</div>
 					<div class="scroll-fade scroll-fade-right" aria-hidden="true" />
+					<button type="button" class="scroll-btn scroll-btn-right" data-scroll-dir="1" aria-label="오른쪽으로 넘기기" tabindex="-1">
+						<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+					</button>
 				</div>
 			</div>
 		)
@@ -103,8 +115,21 @@ const archiveUrl = url("/archive/");
 </div>
 
 <style>
+	/*
+	 * 두 줄이 같은 격자 열을 써서 아카이브/프로젝트 버튼, 구분선, 목록의 시작 위치가 맞는다(사용자 요청).
+	 * 열: 홈(두 줄에 걸침) | 아카이브·프로젝트 | 구분선 | 옆으로 넘기는 목록
+	 */
 	.category-bar {
 		margin-bottom: 1rem;
+		display: grid;
+		grid-template-columns: max-content max-content 1px minmax(0, 1fr);
+		gap: 0.5rem;
+	}
+	.category-bar-inner {
+		display: contents;
+	}
+	.category-home {
+		grid-row: span 2;
 	}
 	.category-divider {
 		width: 1px;
@@ -137,6 +162,42 @@ const archiveUrl = url("/archive/");
 		right: 0;
 		background: linear-gradient(to right, transparent, var(--card-bg));
 	}
+	/* 옆으로 넘기는 화살표(사용자 요청으로 추가). 그쪽에 더 볼 버튼이 있을 때만 보인다. */
+	.scroll-btn {
+		position: absolute;
+		top: 50%;
+		translate: 0 -50%;
+		z-index: 2;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 1.75rem;
+		height: 1.75rem;
+		border-radius: 0.5rem;
+		border: 1.5px solid var(--line-divider);
+		background: var(--card-bg);
+		color: var(--primary);
+		opacity: 0;
+		visibility: hidden;
+		cursor: pointer;
+		transition:
+			opacity 200ms,
+			visibility 200ms,
+			border-color 200ms;
+	}
+	.scroll-btn:hover {
+		border-color: var(--primary);
+	}
+	.scroll-fade[data-visible] + .scroll-btn {
+		opacity: 1;
+		visibility: visible;
+	}
+	.scroll-btn-left {
+		left: 0;
+	}
+	.scroll-btn-right {
+		right: 0;
+	}
 	:global(body.wallpaper-transparent) .scroll-fade {
 		display: none;
 	}
@@ -167,6 +228,18 @@ const archiveUrl = url("/archive/");
 		background: var(--primary);
 		border-color: var(--primary);
 		opacity: 0.9;
+	}
+	/* 모바일: 손가락으로 누르기 쉽게 버튼을 키운다(사용자 요청). */
+	@media (max-width: 767px) {
+		.category-pill {
+			min-height: 40px;
+		}
+	}
+	/* 터치 기기는 손으로 밀어 넘기므로, 버튼을 가리는 화살표를 숨긴다. */
+	@media (hover: none) and (pointer: coarse) {
+		.scroll-btn {
+			display: none;
+		}
 	}
 </style>
 
@@ -278,6 +351,27 @@ const archiveUrl = url("/archive/");
 
 		// 카테고리 줄과 프로젝트 줄에 각각 건다.
 		bar.querySelectorAll<HTMLElement>(".category-scroll").forEach((scroll) => {
+			// 페이지를 옮겨 다시 불려도 한 번만 건다.
+			if (scroll.dataset.scrollReady) {
+				return;
+			}
+			scroll.dataset.scrollReady = "true";
+
+			// 화살표를 누르면 보이는 폭의 70%만큼 넘긴다.
+			scroll.parentElement
+				?.querySelectorAll<HTMLButtonElement>(".scroll-btn")
+				.forEach((button) => {
+					button.addEventListener("click", () => {
+						scroll.scrollBy({
+							left:
+								Number(button.dataset.scrollDir) *
+								scroll.clientWidth *
+								0.7,
+							behavior: "smooth",
+						});
+					});
+				});
+
 			// 鼠标滚轮横向滚动
 			scroll.addEventListener(
 				"wheel",
@@ -294,7 +388,6 @@ const archiveUrl = url("/archive/");
 			// 监听滚动更新提示图标
 			scroll.addEventListener("scroll", updateScrollHint);
 		});
-		window.addEventListener("resize", updateScrollHint);
 		updateScrollHint();
 	}
 
@@ -334,9 +427,13 @@ const archiveUrl = url("/archive/");
 
 	updateCategoryBar();
 	initScrollFeatures();
+	window.addEventListener("resize", updateScrollHint);
 	document.addEventListener("astro:page-load", () => {
 		updateCategoryBar();
 		initScrollFeatures();
 	});
-	document.addEventListener("swup:contentReplaced", updateCategoryBar);
+	document.addEventListener("swup:contentReplaced", () => {
+		updateCategoryBar();
+		initScrollFeatures();
+	});
 </script>
