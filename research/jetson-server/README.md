@@ -32,3 +32,11 @@ python3 frames_to_mp4.py                      # 관리 창 영상
 - `data/loadtest_stages.txt`: 부하 테스트 단계별 틱 시간, 새 청크, 몹 수, 멈춤입니다.
 - `data/compare.txt`, `data/profile.txt`, `data/stalls.txt`: 2026-12-31 복사본끼리 비교한 값입니다. 메모리 2GB, 코어 6개, 봇 12명(멀리 보내기는 8명)이고 JFR로 기록했습니다.
 - `19_router_example.png`는 실제 공유기 화면이 아니라 설명용으로 그린 가상 화면입니다.
+
+## homepage
+
+서버 홈페이지 글(`jetson-server-2026-12-31-homepage`)의 그림과 영상을 만든 스크립트입니다.
+
+- `blink.py`: 홈페이지 코드의 눈 뜨기 값을 그래프로 그립니다.
+- `lib.py`, `capture_*.py`: 페이지의 시계를 한 프레임씩 넘기며 화면을 찍습니다. 지금 버전(포트 8131), 첫 버전(커밋 `605baf8`, 8132), 등을 고치기 전 버전(`c3bfd16`, 8133)을 각각 `python3 -m http.server`로 띄워 두고 실행합니다.
+- `compose.py`: 찍은 화면을 글에 넣을 그림으로 묶습니다.
