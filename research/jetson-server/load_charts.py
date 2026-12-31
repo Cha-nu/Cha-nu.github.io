@@ -1,4 +1,4 @@
-"""[Jetson 게임 서버] 부하 테스트 글의 그림. 사용: python3 load_charts.py x <출력 폴더>   (자료: data/loadtest.txt, data/pregen.txt)"""
+"""[마크 게임 서버] 부하 테스트 글의 그림. 사용: python3 load_charts.py x <출력 폴더>   (자료: data/loadtest.txt, data/pregen.txt)"""
 import csv, io, os, sys
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt

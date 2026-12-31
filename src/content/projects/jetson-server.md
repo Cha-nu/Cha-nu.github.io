@@ -1,5 +1,5 @@
 ---
-title: "Jetson 게임 서버"
+title: "마크 게임 서버"
 summary: "Jetson Orin NX 한 대에서 C++ 게임 서버를 만들고 마인크래프트 서버를 운영하며, 지연을 재고 줄이는 개인 프로젝트"
 start: "2026-12"
 period: "2026.12 ~"
@@ -45,7 +45,10 @@ NVIDIA Jetson Orin NX 16GB 한 대를 게임 서버로 쓰는 개인 프로젝�
 - [한옥마을 시작 지점](/posts/jetson-server-2026-12-31-hanok-village/): 걸어갈 수 있는 칸을 계산해, 길만 걷는 마을이 되었는지 확인했습니다.
 - [GitHub 자동 반영](/posts/jetson-server-2026-12-31-auto-deploy/): 합친 내용을 서버에 넣고, 실패하면 되돌리게 했습니다.
 - [서버 관리 창](/posts/jetson-server-2026-12-31-admin-window/): 정해진 동작에만 권한을 주는 방식으로 만들었습니다.
-- [20명 부하 테스트](/posts/jetson-server-2026-12-31-load-test/): 봇 19명과 함께 접속해 재고, 땅을 미리 만들었을 때의 차이를 비교했습니다.
+- [20명 부하 테스트](/posts/jetson-server-2026-12-31-load-test/): 봇 19명과 함께 접속해 재고, 서버가 일한 시간의 약 59%가 몹 계산이라는 것을 찾았습니다.
+- [렉 줄이는 방법 비교](/posts/jetson-server-2026-12-31-lag-reduction/): 알려진 도구를 검토하고, 쓸 수 있는 방법을 같은 조건으로 비교했습니다.
+- [포트포워딩과 보안](/posts/jetson-server-2026-12-31-port-security/): 밖으로 여는 길을 여섯 겹으로 나눠 막고, 복사본을 직접 공격해 확인했습니다.
+- [검토와 판단](/posts/jetson-server-2026-12-31-decisions/): 결정마다 무엇을 토론했고 근거가 무엇이었는지 모았습니다.
 
 ---
 

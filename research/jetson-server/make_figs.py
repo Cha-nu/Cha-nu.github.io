@@ -1,4 +1,4 @@
-"""[Jetson 게임 서버] 개발일지의 그림과 수치를 만든다.
+"""[마크 게임 서버] 개발일지의 그림과 수치를 만든다.
 
 입력: data/bench.txt (bench.sh 결과), data/ping.txt, data/load.txt (30분 CPU 부하 기록)
 사용: python3 make_figs.py <출력 폴더> [서버 실행 캡처 원본]

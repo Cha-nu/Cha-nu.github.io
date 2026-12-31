@@ -19,3 +19,16 @@ python3 make_figs.py <출력 폴더> [캡처 원본]
 - `data/hanok_check.txt`, `data/deploy_log.txt`: 2026-12-31 실제 출력에서 옮겼습니다.
 - `python3 load_charts.py x <출력 폴더>`: 부하 테스트 글의 그래프 두 개입니다. (`data/loadtest.txt`, `data/pregen.txt`)
 - `data/loadtest_summary.txt`: 2026-12-31 부하 테스트 요약입니다. 음성 양은 조각 수에서 계산한 추정값입니다.
+
+### 분석과 비교 (같은 날 추가)
+
+```bash
+python3 export_analysis.py                    # 원본 측정 기록에서 data/loadtest_stages.txt
+python3 analysis_charts.py x <출력 폴더>       # 부하 분석, 렉 줄이기 비교 그래프
+python3 flow_charts.py x <출력 폴더> <캡처 폴더>  # 관리 창, 접속 경로, 공유기 예시, 여섯 겹 그림
+python3 frames_to_mp4.py                      # 관리 창 영상
+```
+
+- `data/loadtest_stages.txt`: 부하 테스트 단계별 틱 시간, 새 청크, 몹 수, 멈춤입니다.
+- `data/compare.txt`, `data/profile.txt`, `data/stalls.txt`: 2026-12-31 복사본끼리 비교한 값입니다. 메모리 2GB, 코어 6개, 봇 12명(멀리 보내기는 8명)이고 JFR로 기록했습니다.
+- `19_router_example.png`는 실제 공유기 화면이 아니라 설명용으로 그린 가상 화면입니다.
