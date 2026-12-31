@@ -66,6 +66,12 @@ research/**/*.npy
 research/**/*.json
 # 셀레나 글의 걷기 수치를 다시 재는 원본 값이라 올린다
 !research/selena/motion_tracks.json
+# 셀레나 글의 팔, 관절, 팔꿈치, 망토 수치를 다시 재는 원본 값
+!research/selena/arm_tracks.json
+!research/selena/arm_width.json
+!research/selena/joint_tracks.json
+!research/selena/elbow.json
+!research/selena/coat.json
 research/**/*.csv
 __pycache__/
 

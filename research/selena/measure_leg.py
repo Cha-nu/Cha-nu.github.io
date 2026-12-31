@@ -3,7 +3,8 @@
 leg_profile.json은 모델을 1cm 높이마다 자른 단면의 크기다(mm, 바닥이 0).
   before: 부츠에 맞춘 정강이에 발만 붙인 상태
   now:    맨발용 정강이를 따로 만들고 발 크기와 무릎 높이를 맞춘 지금
-  lengths: 고관절에서 무릎, 무릎에서 발목까지의 거리와 발 길이, 부츠의 바깥 길이(mm)
+  lengths: 고관절에서 무릎, 무릎에서 발목까지의 거리와 앞뒤로 잰 발 길이, 부츠의 바깥 길이(mm)
+           too_long은 발을 한 번 너무 길게 키웠을 때의 값
 
 사용법: python3 measure_leg.py [그림.png]
 """
@@ -28,6 +29,7 @@ def main():
             print(f"  높이 {top}에서 {low}mm: 폭 {a}에서 {b}mm, 1cm마다 {(a - b) / (top - low) * 10:.1f}mm")
         thigh, lower, foot = DATA["lengths"][name]
         print(f"  허벅지 {thigh}mm, 무릎 아래 {lower}mm, 발 길이 {foot:.0f}mm")
+    print(f"너무 길었을 때 발 길이 {DATA['lengths']['too_long'][2]:.0f}mm")
     print(f"부츠 바깥 길이 {DATA['lengths']['boot_outside']:.0f}mm")
 
 
