@@ -1,7 +1,7 @@
 ---
 title: "[마크 게임 서버] Fabric 전환과 백업"
-published: 2026-12-31
-updated: 2026-12-31
+published: 2026-12-31T09:00:00+09:00
+updated: 2026-12-31T10:30:00+09:00
 description: "마인크래프트 서버를 26.4.1 Fabric으로 옮기면서 세 가지 서버를 비교하고, 매일 백업과 복원, 강제 종료, 재부팅을 시험한 기록입니다."
 category: 개발일지
 project: jetson-server

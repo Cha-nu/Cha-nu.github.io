@@ -1,7 +1,7 @@
 ---
 title: "[마크 게임 서버] 20명 부하 테스트"
-published: 2026-12-31
-updated: 2026-12-31
+published: 2026-12-31T09:50:00+09:00
+updated: 2026-12-31T10:30:00+09:00
 description: "봇 19명과 함께 접속해 서버 속도를 재고, 무엇이 서버를 느리게 하는지 실행 기록으로 분석한 결과 보고서입니다."
 category: 개발일지
 project: jetson-server

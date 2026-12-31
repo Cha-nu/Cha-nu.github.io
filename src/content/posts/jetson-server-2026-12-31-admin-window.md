@@ -1,7 +1,7 @@
 ---
 title: "[마크 게임 서버] 서버 관리 창"
-published: 2026-12-31
-updated: 2026-12-31
+published: 2026-12-31T09:30:00+09:00
+updated: 2026-12-31T10:30:00+09:00
 description: "마인크래프트 서버의 상태를 보고 명령을 내리는 관리 창을 GTK로 만들고, 필요한 권한만 준 기록입니다."
 category: 개발일지
 project: jetson-server

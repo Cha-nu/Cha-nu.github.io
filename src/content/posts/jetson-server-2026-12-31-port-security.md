@@ -1,6 +1,6 @@
 ---
 title: "[마크 게임 서버] 포트포워딩과 보안"
-published: 2026-12-31
+published: 2026-12-31T09:40:00+09:00
 description: "집에 있는 마인크래프트 서버를 밖에 열면서 포트포워딩을 어떻게 했고, 어떤 위험을 검토해 무엇을 막았는지 정리한 기록입니다."
 category: 개발일지
 project: jetson-server

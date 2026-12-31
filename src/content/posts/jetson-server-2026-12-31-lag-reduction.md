@@ -1,6 +1,6 @@
 ---
 title: "[마크 게임 서버] 렉 줄이는 방법 비교"
-published: 2026-12-31
+published: 2026-12-31T10:00:00+09:00
 description: "마인크래프트 서버의 렉을 줄인다고 알려진 도구들을 검토하고, 쓸 수 있는 방법을 같은 조건에서 비교해 무엇을 적용할지 정한 기록입니다."
 category: 개발일지
 project: jetson-server

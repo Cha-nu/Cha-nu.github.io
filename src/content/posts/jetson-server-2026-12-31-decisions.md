@@ -1,6 +1,6 @@
 ---
 title: "[마크 게임 서버] 검토와 판단"
-published: 2026-12-31
+published: 2026-12-31T10:10:00+09:00
 description: "마인크래프트 서버를 만들며 Claude Code와 무엇을 토론했고, 어떤 근거로 결정해 무엇이 나아졌는지 정리한 기록입니다."
 category: 개발일지
 project: jetson-server

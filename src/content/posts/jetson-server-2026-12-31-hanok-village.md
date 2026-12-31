@@ -1,7 +1,7 @@
 ---
 title: "[마크 게임 서버] 한옥마을 시작 지점"
-published: 2026-12-31
-updated: 2026-12-31
+published: 2026-12-31T09:10:00+09:00
+updated: 2026-12-31T10:30:00+09:00
 description: "처음 들어온 사람이 걷게 될 한옥마을을 별도 차원으로 만들고, 눈밭과 몬스터를 없애 길만 걸을 수 있게 한 기록입니다."
 category: 개발일지
 project: jetson-server

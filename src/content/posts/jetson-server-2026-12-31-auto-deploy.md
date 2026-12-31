@@ -1,7 +1,7 @@
 ---
 title: "[마크 게임 서버] GitHub 자동 반영"
-published: 2026-12-31
-updated: 2026-12-31
+published: 2026-12-31T09:20:00+09:00
+updated: 2026-12-31T10:30:00+09:00
 description: "팀원이 만든 건물과 데이터팩을 main에 합치면 마인크래프트 서버에 자동으로 들어가게 하고, 실패하면 되돌리게 한 기록입니다."
 category: 개발일지
 project: jetson-server
