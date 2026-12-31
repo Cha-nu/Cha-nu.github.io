@@ -49,6 +49,7 @@ NVIDIA Jetson Orin NX 16GB 한 대를 게임 서버로 쓰는 개인 프로젝�
 - [20명 부하 테스트](/posts/jetson-server-2026-12-31-load-test/): 봇 19명과 함께 접속해 재고, 서버가 일한 시간의 약 59%가 몹 계산이라는 것을 찾았습니다.
 - [렉 줄이는 방법 비교](/posts/jetson-server-2026-12-31-lag-reduction/): 알려진 도구를 검토하고, 쓸 수 있는 방법을 같은 조건으로 비교했습니다.
 - [홈페이지 연출](/posts/jetson-server-2026-12-31-homepage/): 눈을 뜨고 양을 따라 상자까지 걷는 초대 페이지를 만들고, 화면을 보며 고쳤습니다.
+- [Claude 프로젝트 연결](/posts/jetson-server-2026-12-31-claude-project/): 일을 스레드로 나눠 맡기고, 되돌리기 어려운 명령에서만 확인하게 권한을 정했습니다.
 - [검토와 판단](/posts/jetson-server-2026-12-31-decisions/): 결정마다 무엇을 토론했고 근거가 무엇이었는지 모았습니다.
 
 ---
