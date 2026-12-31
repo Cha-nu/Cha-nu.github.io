@@ -10,7 +10,7 @@ engine: "Unreal Engine 5.8"
 stack: ["Material", "Post Process", "Blueprint", "Enhanced Input", "Blender"]
 cover: /images/toon-shading-6/00_cover.png
 video: https://www.youtube.com/watch?v=pODmPnxIy_Y
-order: 90
+order: 79
 draft: false
 ---
 

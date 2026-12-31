@@ -158,6 +158,28 @@ export interface Category {
 	url: string;
 }
 
+/*
+ * 카테고리 표시 순서(사용자 요청): 게임 개발을 잘 보여 주는 것부터.
+ * 만든 기록 → 구현 기술 → 게임 이론 → 기초 지식 → 회고. 여기 없는 카테고리는 맨 뒤에 가나다순으로 붙는다.
+ */
+const CATEGORY_ORDER = [
+	"개발일지",
+	"핵심 기술",
+	"트러블슈팅",
+	"언리얼 엔진",
+	"게임 수학",
+	"게임 물리",
+	"게임 디자인",
+	"알고리즘",
+	"CS 지식",
+	"회고",
+];
+
+function categoryRank(name: string): number {
+	const index = CATEGORY_ORDER.indexOf(name);
+	return index === -1 ? CATEGORY_ORDER.length : index;
+}
+
 export async function getCategoryList(): Promise<Category[]> {
 	// 프로젝트 전용 글은 태그·카테고리 위젯에서 뺀다(사용자 요청).
 	const allBlogPosts = await getCollection<"posts">("posts", ({ data }) => {
@@ -183,6 +205,8 @@ export async function getCategoryList(): Promise<Category[]> {
 	});
 
 	const lst = Object.keys(count).sort((a, b) => {
+		const rankDiff = categoryRank(a) - categoryRank(b);
+		if (rankDiff !== 0) return rankDiff;
 		return a.toLowerCase().localeCompare(b.toLowerCase());
 	});
 

@@ -9,7 +9,7 @@ stack: ["Python", "pygame", "vgamepad", "ViGEmBus", "Tkinter"]
 cover: /images/devlog/vkb2xbox/2026-11-12/01_gui_stick_connected.png
 links:
   - { label: "GitHub", url: "https://github.com/Cha-nu/vkb2xbox" }
-order: 80
+order: 84
 draft: false
 ---
 
