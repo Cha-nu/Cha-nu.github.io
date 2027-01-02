@@ -1,0 +1,7 @@
+# 2027-01-02 raw_ssh.py. 60MB, 3회
+Windows OpenSSH	11MB/s
+Git에 든 ssh	65MB/s
+Windows OpenSSH	17MB/s
+Git에 든 ssh	84MB/s
+Windows OpenSSH	11MB/s
+Git에 든 ssh	74MB/s

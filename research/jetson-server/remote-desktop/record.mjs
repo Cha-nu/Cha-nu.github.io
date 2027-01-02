@@ -1,0 +1,21 @@
+// 시연용 바탕화면에서 한 번에 이어서 녹화. 사용: node record.mjs  (restart.sh 다음에)
+import { open, sleep } from "./cdp.mjs"; import fs from "node:fs";
+const S = import.meta.dirname, F = S + "/frames/", D = S + "/shots/";
+fs.rmSync(F, { recursive: true, force: true }); fs.mkdirSync(F);
+const p = await open(), times = [];
+p.on["Page.screencastFrame"] = d => { fs.writeFileSync(F + String(times.length).padStart(5, "0") + ".jpg", Buffer.from(d.data, "base64")); times.push(d.metadata.timestamp); p.send("Page.screencastFrameAck", { sessionId: d.sessionId }); };
+await p.send("Page.navigate", { url: "about:blank" }); await sleep(200);
+await p.send("Page.startScreencast", { format: "jpeg", quality: 92 });
+await p.send("Page.navigate", { url: fs.readFileSync(S + "/demo/url.txt", "utf8") }); await sleep(2500);
+await p.type("uname -m"); await p.enter(); await sleep(700);
+await p.type("echo "); await p.hangul(); await sleep(300); await p.type("dkssudgktpdy ", 110); await p.hangul(); await p.enter(); await sleep(4500); await p.shot(D + "01_desktop.png");
+const data = { items: [], files: [S.replaceAll("/", "\\") + "\\demo\\send\\PC에서 보낸 메모.txt"], dragOperationsMask: 1 };
+for (const type of ["dragEnter", "dragOver"]) await p.send("Input.dispatchDragEvent", { type, x: 800, y: 500, data });
+await sleep(1300); await p.shot(D + "02_drop.png");
+await p.send("Input.dispatchDragEvent", { type: "drop", x: 800, y: 500, data }); await sleep(1500); await p.shot(D + "03_sent.png");
+await p.click(40, 880); await sleep(1300); await p.dbl(1258, 385); await sleep(1500); await p.shot(D + "04_folder.png");
+await p.move(1166, 385); await p.down(); await sleep(150); await p.move(1300, 500, 15, 1); await p.move(1488, 812, 35, 1); await sleep(500); await p.shot(D + "05_over.png"); await p.up();
+await sleep(1900); await p.shot(D + "06_received.png"); await sleep(2000);
+await p.send("Page.stopScreencast"); times.push(times.at(-1) + 1);
+fs.writeFileSync(F + "list.txt", times.slice(0, -1).map((t, i) => `file '${String(i).padStart(5, "0")}.jpg'\nduration ${(times[i + 1] - t).toFixed(4)}`).join("\n"));
+console.log(times.length - 1, "frames", (times.at(-1) - times[0]).toFixed(1) + "s"); p.close();
