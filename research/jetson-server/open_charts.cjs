@@ -84,13 +84,20 @@ const deploy = `<style>${css}body{background:#1d2127;color:#e6e9ec;padding:26px}
 
 const flow = page("플레이어가 처음 들어와서 하는 일", "", D.flow.map(([t, d], i) => `<div class="box r ${i === 1 || i === 4 ? "on" : ""}" style="padding:14px 18px"><div class=v style="width:50px;font-size:32px;color:#b56200">${i + 1}</div><div class=v style="width:165px;font-size:27px">${t}</div><div style="flex:1;word-break:keep-all">${d}</div></div>${i < D.flow.length - 1 ? `<div style="text-align:center;font-size:26px;line-height:34px;color:${SUB}">↓</div>` : ""}`).join(""));
 
+const inst = page("설치기가 오픈까지 바뀐 과정", "설치기 버전과 그때 더한 것",
+  D.installer.map(([v, d, t], i) => `<div class="box r ${i === D.installer.length - 1 ? "on" : ""}" style="margin-bottom:10px"><div class=v style="width:92px;font-size:32px">${v}</div><div class=n style="width:92px">${d}</div><div style="flex:1;word-break:keep-all">${t}</div></div>`).join(""));
+
+const tl = (t, c, a, w, o) => `<div class=r style="height:58px"><div style="width:120px">${t}</div><div style="position:relative;flex:1;height:44px;background:#f1f3f5;border-radius:6px"><div style="position:absolute;left:${a}px;width:${w}px;height:44px;border-radius:6px;background:${c};color:${INK};display:flex;align-items:center;justify-content:center;font-weight:700;white-space:nowrap">${o}</div></div></div>`;
+const titles = page("채팅이 안내 글씨를 가리지 않게", "글씨가 사라지고 약 0.3초 뒤에 채팅이 나온다. 길이는 설명을 위해 단순하게 그렸다",
+  `<h2 style="margin-bottom:6px">고치기 전</h2>${tl("큰 글씨", G, 0, 250, "안내 글씨")}${tl("채팅", "#f0b9a8", 20, 520, "글씨 위에 겹침")}<div class=sec><h2 style="margin-bottom:6px">고친 뒤</h2>${tl("큰 글씨", G, 0, 250, "안내 글씨")}${tl("채팅", O, 264, 288, "이어서 나옴")}</div>`);
+
 // 카드 표지: 작은 카드에서도 읽히게 숫자 하나만 크게
 const cover = (t, a, b) => `<style>${css}body{height:450px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#fff8ee}</style><div style="font-size:46px;font-weight:700">${t}</div><div style="font-size:${b ? 84 : 128}px;line-height:1.3;font-weight:800;letter-spacing:-3px;white-space:nowrap">${b ? `<span style="color:#8a939c">${a}</span> → ` : ""}<span style="color:#c46a00">${b || a}</span></div>`;
 
 (async () => {
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 720, height: 400 }, deviceScaleFactor: 2 });
   const sets = [[blog, { "02_plan_notion": plan, "13_numbers": numbers, "14_commits": commits, "15_speed": speed, "16_balance": balance }],
-    [notion, { bench, structure, layers, deploy, load, where, scaling, pregen, flow, cover_plan: cover("기획부터 오픈까지", "5일"), cover_jetson: cover("1틱 처리 시간", "13.1", "6.2ms"), cover_balance: cover("뽑기 토큰", "40", "12엽전"), cover_deploy: cover("첫 자동 반영", "16초"), cover_load: cover("봇 19명", "20 TPS"), cover_pregen: cover("가장 긴 멈춤", "8.6", "0.4초") }]];
+    [notion, { bench, structure, layers, deploy, load, where, scaling, pregen, flow, cover_plan: cover("기획부터 오픈까지", "5일"), cover_jetson: cover("1틱 처리 시간", "13.1", "6.2ms"), cover_balance: cover("뽑기 토큰", "40", "12엽전"), cover_deploy: cover("첫 자동 반영", "16초"), cover_load: cover("봇 19명", "20 TPS"), cover_pregen: cover("가장 긴 멈춤", "8.6", "0.4초"), installer: inst, titles, cover_pots: cover("마을 장식 항아리", "72개"), cover_titles: cover("글씨 뒤에 채팅", "0.3초"), cover_gacha: cover("뽑기 전에", "자리 확인"), cover_sky: cover("세계의 바닥", "-64칸") }]];
   for (const [dir, s] of sets) for (const [n, h] of Object.entries(s)) {
     await p.setViewportSize({ width: 720, height: n.startsWith("cover") ? 450 : 200 });
     await p.setContent(h); await p.evaluate(() => document.fonts.ready);
