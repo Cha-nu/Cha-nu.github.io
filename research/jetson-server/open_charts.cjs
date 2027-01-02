@@ -97,7 +97,7 @@ const cover = (t, a, b) => `<style>${css}body{height:450px;padding:0;display:fle
 (async () => {
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 720, height: 400 }, deviceScaleFactor: 2 });
   const sets = [[blog, { "02_plan_notion": plan, "13_numbers": numbers, "14_commits": commits, "15_speed": speed, "16_balance": balance }],
-    [notion, { bench, structure, layers, deploy, load, where, scaling, pregen, flow, cover_plan: cover("기획부터 오픈까지", "5일"), cover_jetson: cover("1틱 처리 시간", "13.1", "6.2ms"), cover_balance: cover("뽑기 토큰", "40", "12엽전"), cover_deploy: cover("첫 자동 반영", "16초"), cover_load: cover("봇 19명", "20 TPS"), cover_pregen: cover("가장 긴 멈춤", "8.6", "0.4초"), installer: inst, titles, cover_pots: cover("마을 장식 항아리", "72개"), cover_titles: cover("글씨 뒤에 채팅", "0.3초"), cover_gacha: cover("뽑기 전에", "자리 확인"), cover_sky: cover("세계의 바닥", "-64칸") }]];
+    [notion, { bench, structure, layers, deploy, load, where, scaling, pregen, flow, cover_plan: cover("기획부터 오픈까지", "5일"), cover_jetson: cover("1틱 처리 시간", "13.1", "6.2ms"), cover_balance: cover("뽑기 토큰", "40", "12엽전"), cover_deploy: cover("첫 자동 반영", "16초"), cover_load: cover("봇 19명", "20 TPS"), cover_pregen: cover("가장 긴 멈춤", "8.6", "0.4초"), installer: inst, titles, cover_pots: cover("마을 장식 항아리", "72개"), cover_titles: cover("글씨 뒤에 채팅", "0.3초"), cover_gacha: cover("뽑기 전에", "자리 확인"), cover_sky: cover("세계의 바닥", "-64칸"), cover_warning: cover("설치기 보안 경고", "2번 차단") }]];
   for (const [dir, s] of sets) for (const [n, h] of Object.entries(s)) {
     await p.setViewportSize({ width: 720, height: n.startsWith("cover") ? 450 : 200 });
     await p.setContent(h); await p.evaluate(() => document.fonts.ready);
