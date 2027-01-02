@@ -33,6 +33,14 @@ python3 frames_to_mp4.py                      # 관리 창 영상
 - `data/compare.txt`, `data/profile.txt`, `data/stalls.txt`: 2026-12-31 복사본끼리 비교한 값입니다. 메모리 2GB, 코어 6개, 봇 12명(멀리 보내기는 8명)이고 JFR로 기록했습니다.
 - `19_router_example.png`는 실제 공유기 화면이 아니라 설명용으로 그린 가상 화면입니다.
 
+## 2027-01-02 오픈 글
+
+```bash
+node open_charts.cjs <출력 폴더> [한글 글꼴 woff2]   # 13~16번 그림
+```
+
+- `data/open_numbers.json`: 저장소에서 센 커밋, PR, 파일 수와 밸런스 값입니다. 성능 값은 위의 측정 자료에서 옮겼습니다.
+
 ## homepage
 
 서버 홈페이지 글(`jetson-server-2026-12-31-homepage`)의 그림과 영상을 만든 스크립트입니다.
