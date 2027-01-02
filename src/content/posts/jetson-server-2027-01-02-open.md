@@ -1,12 +1,12 @@
 ---
 title: "[마크 게임 서버] 기획부터 오픈까지"
-published: 2027-01-02T22:30:00+09:00
+published: 2027-01-02T22:25:00+09:00
 description: "기획 노션에서 시작해 홈페이지, 설치기, 한복, 상점까지 5일 동안 만든 것을 게임 화면과 수치로 정리한 기록입니다."
 category: 개발일지
 project: jetson-server
 tags: ["Jetson", "마인크래프트", "Fabric", "게임 기획", "밸런스", "Claude Code"]
 image: /images/devlog/jetson-server/2027-01-02/01_gate.jpg
-draft: true
+draft: false
 ---
 
 ## 들어가며

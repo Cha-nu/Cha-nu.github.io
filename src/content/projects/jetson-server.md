@@ -51,6 +51,7 @@ NVIDIA Jetson Orin NX 16GB 한 대를 게임 서버로 쓰는 개인 프로젝�
 - [홈페이지 연출](/posts/jetson-server-2026-12-31-homepage/): 눈을 뜨고 양을 따라 상자까지 걷는 초대 페이지를 만들고, 화면을 보며 고쳤습니다.
 - [Claude 프로젝트 연결](/posts/jetson-server-2026-12-31-claude-project/): 일을 스레드로 나눠 맡기고, 되돌리기 어려운 명령에서만 확인하게 권한을 정했습니다.
 - [검토와 판단](/posts/jetson-server-2026-12-31-decisions/): 결정마다 무엇을 토론했고 근거가 무엇이었는지 모았습니다.
+- [기획부터 오픈까지](/posts/jetson-server-2027-01-02-open/): 5일 동안 만든 것을 게임 화면과 수치로 모으고, 오픈 전에 고친 문제를 정리했습니다.
 
 ---
 
