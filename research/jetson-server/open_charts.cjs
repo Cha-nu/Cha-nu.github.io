@@ -101,13 +101,17 @@ const orch_threads = page("스레드 26개 가운데 19개가 젯슨에서 일�
 const orch_relay = page("젯슨이 만든 설치기를 데스크탑까지 옮기기", "1월 1일, 9.3MB 설치기",
   [["젯슨", "설치기를 만들어 프로젝트 파일에 올림", "", 1], ["총괄", "파일과 확인값(SHA-256)을 넘김", "21:58:47"], ["데스크탑", "폴더에 넣고 확인값 비교", "21:59:07", 1], ["나", "설치기를 직접 실행", "23:17:59"], ["데스크탑", "새 모드가 맞게 들어갔는지 확인", "23:18:10", 1]].map(([w, d, t, on], i) => `${i ? `<div style="text-align:center;font-size:${i === 2 || i === 4 ? 25 : 26}px;line-height:38px;${i === 2 || i === 4 ? "font-weight:800;color:#b56200" : "color:" + SUB}">↓${i === 2 ? " 20초" : i === 4 ? " 11초" : ""}</div>` : ""}<div class="box r ${on ? "on" : ""}" style="padding:13px 18px"><div class=v style="width:120px;font-size:25px">${w}</div><div style="flex:1;word-break:keep-all">${d}</div><div class=n style="margin-left:10px">${t}</div></div>`).join(""));
 
+// 본인이 연 PR 40개를 기록에 남은 표시로 나눔. 젯슨: 본문의 스레드가 젯슨에서 돈 것(데이터팩 저장소 12, 홈페이지 2).
+// 클라우드: 본문의 세션 주소나 클라우드 스레드(데이터팩 저장소 2, 홈페이지 5). 나머지 19개는 컴퓨터를 알려 주는 표시가 없음.
+const orch_prs = page("PR 40개 가운데 21개는 만든 곳이 남았다", "내가 Claude와 연 PR, 저장소 두 곳, 12월 31일부터 1월 3일까지", [["젯슨 스레드", 14, O], ["클라우드", 7, O], ["컴퓨터 표시 없음", 19, G]].map(([t, v, c]) => bar(t, v, 19, c, v + "개", { h: 52, mb: 16, bw: 350 })).join(""));
+
 // 카드 표지: 작은 카드에서도 읽히게 숫자 하나만 크게
 const cover = (t, a, b) => `<style>${css}body{height:450px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#fff8ee}</style><div style="font-size:46px;font-weight:700">${t}</div><div style="font-size:${b ? 84 : 128}px;line-height:1.3;font-weight:800;letter-spacing:-3px;white-space:nowrap">${b ? `<span style="color:#8a939c">${a}</span> → ` : ""}<span style="color:#c46a00">${b || a}</span></div>`;
 
 (async () => {
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 720, height: 400 }, deviceScaleFactor: 2 });
   const sets = [[blog, { "02_plan_notion": plan, "13_numbers": numbers, "14_commits": commits, "15_speed": speed, "16_balance": balance }],
-    [notion, { bench, structure, layers, deploy, load, where, scaling, pregen, flow, cover_plan: cover("기획부터 오픈까지", "5일"), cover_jetson: cover("1틱 처리 시간", "13.1", "6.2ms"), cover_balance: cover("뽑기 토큰", "40", "12엽전"), cover_deploy: cover("첫 자동 반영", "16초"), cover_load: cover("봇 19명", "20 TPS"), cover_pregen: cover("가장 긴 멈춤", "8.6", "0.4초"), installer: inst, titles, cover_pots: cover("마을 장식 항아리", "72개"), cover_titles: cover("글씨 뒤에 채팅", "0.3초"), cover_gacha: cover("뽑기 전에", "자리 확인"), cover_sky: cover("세계의 바닥", "-64칸"), cover_warning: cover("설치기 보안 경고", "2번 차단"), orch_structure, orch_threads, orch_relay, cover_orch: cover("젯슨과 데스크탑을 한 채팅으로", "26 스레드") }]];
+    [notion, { bench, structure, layers, deploy, load, where, scaling, pregen, flow, cover_plan: cover("기획부터 오픈까지", "5일"), cover_jetson: cover("1틱 처리 시간", "13.1", "6.2ms"), cover_balance: cover("뽑기 토큰", "40", "12엽전"), cover_deploy: cover("첫 자동 반영", "16초"), cover_load: cover("봇 19명", "20 TPS"), cover_pregen: cover("가장 긴 멈춤", "8.6", "0.4초"), installer: inst, titles, cover_pots: cover("마을 장식 항아리", "72개"), cover_titles: cover("글씨 뒤에 채팅", "0.3초"), cover_gacha: cover("뽑기 전에", "자리 확인"), cover_sky: cover("세계의 바닥", "-64칸"), cover_warning: cover("설치기 보안 경고", "2번 차단"), orch_structure, orch_threads, orch_relay, orch_prs, cover_orch: cover("젯슨과 데스크탑을 한 채팅으로", "26 스레드") }]];
   for (const [dir, s] of sets) for (const [n, h] of Object.entries(s)) {
     await p.setViewportSize({ width: 720, height: n.startsWith("cover") ? 450 : 200 });
     await p.setContent(h); await p.evaluate(() => document.fonts.ready);
