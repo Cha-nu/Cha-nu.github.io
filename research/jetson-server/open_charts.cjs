@@ -91,13 +91,23 @@ const tl = (t, c, a, w, o) => `<div class=r style="height:58px"><div style="widt
 const titles = page("채팅이 안내 글씨를 가리지 않게", "글씨가 사라지고 약 0.3초 뒤에 채팅이 나온다. 길이는 설명을 위해 단순하게 그렸다",
   `<h2 style="margin-bottom:6px">고치기 전</h2>${tl("큰 글씨", G, 0, 250, "안내 글씨")}${tl("채팅", "#f0b9a8", 20, 520, "글씨 위에 겹침")}<div class=sec><h2 style="margin-bottom:6px">고친 뒤</h2>${tl("큰 글씨", G, 0, 250, "안내 글씨")}${tl("채팅", O, 264, 288, "이어서 나옴")}</div>`);
 
+// Claude 프로젝트 협업 카드. 스레드 수는 2027-01-03 01:33 프로젝트 스레드 목록(26개)과 각 스레드의 실행 장치 기록, 시각은 설치기 전달 스레드의 메시지 시각
+const c3 = (t, d, on) => `<div class="box ${on ? "on" : ""}" style="flex:1;padding:14px 8px 16px;text-align:center"><b style="font-size:27px;font-weight:800">${t}</b>${d.map((x) => `<div class=n style="white-space:nowrap">${x}</div>`).join("")}</div>`;
+const dn = (t) => `<div class=r style="justify-content:center;height:58px;font-size:22px;color:${SUB}"><span style="font-size:34px;color:${INK};margin-right:12px">↓</span>${t}</div>`;
+const orch_structure = page("말은 한곳에 하고, 일은 세 곳에서 한다", "", `<div class=r>${c3("나", ["요청, 결정, 승인"])}</div>${dn("프로젝트 채팅 하나")}<div class=r>${c3("총괄 Claude", ["일을 스레드로 나누고 결과를 모음"], 1)}</div>${dn("스레드")}
+  <div style="display:flex;gap:12px">${c3("젯슨 Claude", ["서버컴", "모드 개발", "시험 서버", "로그 조사"], 1)}${c3("데스크탑 Claude", ["개발컴", "게임 폴더", "파일 확인", "Chrome 화면"], 1)}${c3("클라우드 Claude", ["내 기기 밖", "홈페이지", "노션, 블로그", "조사"], 1)}</div>${dn("기록과 결과물을 함께 씀")}
+  <div style="display:flex;gap:12px">${c3("공유 메모리", ["결정과 상태"])}${c3("프로젝트 파일", ["설치기, 그림"])}${c3("GitHub", ["코드와 PR"])}</div>`);
+const orch_threads = page("스레드 26개 가운데 19개가 젯슨에서 일했다", "스레드가 일한 곳, 2026년 12월 31일부터 1월 3일 새벽까지", [["젯슨 (서버컴)", 19], ["데스크탑 연결", 2], ["클라우드만", 5]].map(([t, v], i) => bar(t, v, 19, i < 2 ? O : G, v + "개", { h: 52, mb: 16, bw: 350 })).join(""));
+const orch_relay = page("젯슨이 만든 설치기를 데스크탑까지 옮기기", "1월 1일, 9.3MB 설치기",
+  [["젯슨", "설치기를 만들어 프로젝트 파일에 올림", "", 1], ["총괄", "파일과 확인값(SHA-256)을 넘김", "21:58:47"], ["데스크탑", "폴더에 넣고 확인값 비교", "21:59:07", 1], ["나", "설치기를 직접 실행", "23:17:59"], ["데스크탑", "새 모드가 맞게 들어갔는지 확인", "23:18:10", 1]].map(([w, d, t, on], i) => `${i ? `<div style="text-align:center;font-size:${i === 2 || i === 4 ? 25 : 26}px;line-height:38px;${i === 2 || i === 4 ? "font-weight:800;color:#b56200" : "color:" + SUB}">↓${i === 2 ? " 20초" : i === 4 ? " 11초" : ""}</div>` : ""}<div class="box r ${on ? "on" : ""}" style="padding:13px 18px"><div class=v style="width:120px;font-size:25px">${w}</div><div style="flex:1;word-break:keep-all">${d}</div><div class=n style="margin-left:10px">${t}</div></div>`).join(""));
+
 // 카드 표지: 작은 카드에서도 읽히게 숫자 하나만 크게
 const cover = (t, a, b) => `<style>${css}body{height:450px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#fff8ee}</style><div style="font-size:46px;font-weight:700">${t}</div><div style="font-size:${b ? 84 : 128}px;line-height:1.3;font-weight:800;letter-spacing:-3px;white-space:nowrap">${b ? `<span style="color:#8a939c">${a}</span> → ` : ""}<span style="color:#c46a00">${b || a}</span></div>`;
 
 (async () => {
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 720, height: 400 }, deviceScaleFactor: 2 });
   const sets = [[blog, { "02_plan_notion": plan, "13_numbers": numbers, "14_commits": commits, "15_speed": speed, "16_balance": balance }],
-    [notion, { bench, structure, layers, deploy, load, where, scaling, pregen, flow, cover_plan: cover("기획부터 오픈까지", "5일"), cover_jetson: cover("1틱 처리 시간", "13.1", "6.2ms"), cover_balance: cover("뽑기 토큰", "40", "12엽전"), cover_deploy: cover("첫 자동 반영", "16초"), cover_load: cover("봇 19명", "20 TPS"), cover_pregen: cover("가장 긴 멈춤", "8.6", "0.4초"), installer: inst, titles, cover_pots: cover("마을 장식 항아리", "72개"), cover_titles: cover("글씨 뒤에 채팅", "0.3초"), cover_gacha: cover("뽑기 전에", "자리 확인"), cover_sky: cover("세계의 바닥", "-64칸"), cover_warning: cover("설치기 보안 경고", "2번 차단") }]];
+    [notion, { bench, structure, layers, deploy, load, where, scaling, pregen, flow, cover_plan: cover("기획부터 오픈까지", "5일"), cover_jetson: cover("1틱 처리 시간", "13.1", "6.2ms"), cover_balance: cover("뽑기 토큰", "40", "12엽전"), cover_deploy: cover("첫 자동 반영", "16초"), cover_load: cover("봇 19명", "20 TPS"), cover_pregen: cover("가장 긴 멈춤", "8.6", "0.4초"), installer: inst, titles, cover_pots: cover("마을 장식 항아리", "72개"), cover_titles: cover("글씨 뒤에 채팅", "0.3초"), cover_gacha: cover("뽑기 전에", "자리 확인"), cover_sky: cover("세계의 바닥", "-64칸"), cover_warning: cover("설치기 보안 경고", "2번 차단"), orch_structure, orch_threads, orch_relay, cover_orch: cover("젯슨과 데스크탑을 한 채팅으로", "26 스레드") }]];
   for (const [dir, s] of sets) for (const [n, h] of Object.entries(s)) {
     await p.setViewportSize({ width: 720, height: n.startsWith("cover") ? 450 : 200 });
     await p.setContent(h); await p.evaluate(() => document.fonts.ready);
