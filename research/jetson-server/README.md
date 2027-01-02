@@ -36,9 +36,10 @@ python3 frames_to_mp4.py                      # 관리 창 영상
 ## 2027-01-02 오픈 글
 
 ```bash
-node open_charts.cjs <출력 폴더> [한글 글꼴 woff2]   # 13~16번 그림
+node open_charts.cjs <블로그 그림 폴더> <노션 그림 폴더> [한글 글꼴 woff2]   # 02, 13~16번 그림과 notion_figs/
 ```
 
+- 글 폭(약 700px)과 휴대폰에서 읽히도록 폭 720px, 글씨 22px 이상으로 그립니다. `20_structure.png`는 `notion_figs/structure.png`와 같은 그림입니다.
 - `data/open_numbers.json`: 저장소에서 센 커밋, PR, 파일 수와 밸런스 값입니다. 성능 값은 위의 측정 자료에서 옮겼습니다.
 
 ## homepage
